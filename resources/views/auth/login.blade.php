@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Pembayaran SPP Infinity • SMK JAKARTA PUSAT 1</title>
+    <title>Login - Pembayaran SPP • SMK JAKARTA PUSAT 1</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
@@ -31,7 +31,7 @@
                 <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-500/25 mb-3.5">
                     <i class="fa-solid fa-graduation-cap text-2xl"></i>
                 </div>
-                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Pembayaran SPP Infinity</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Pembayaran SPP</h1>
                 <p class="text-xs font-semibold text-blue-600 uppercase tracking-wider mt-1">
                     SMK JAKARTA PUSAT 1
                 </p>
