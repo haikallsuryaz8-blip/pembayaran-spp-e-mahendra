@@ -77,7 +77,7 @@
     </div>
 
     <!-- Status 12 Bulan Visual Matrix -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+    <div id="matriksBulan" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
         <div class="flex items-center justify-between mb-5">
             <div>
                 <h3 class="font-bold text-slate-800 text-base">Matriks Status Pembayaran 12 Bulan</h3>
@@ -127,7 +127,7 @@
     </div>
 
     <!-- Tabel Riwayat Pembayaran (Read-Only Tanpa Tombol Cetak) -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+    <div id="tabelRiwayat" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
                 <h3 class="font-bold text-slate-800 text-base">Riwayat Transaksi Pembayaran</h3>

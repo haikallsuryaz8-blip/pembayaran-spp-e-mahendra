@@ -145,10 +145,9 @@
         <!-- Top Header Navigation Bar -->
         <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40 px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-xs">
             <div class="flex items-center space-x-3">
-                <!-- Mobile Menu Button -->
-                <button onclick="document.getElementById('mobileSidebar').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-                    <i class="fa-solid fa-bars text-base"></i>
-                </button>
+                <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex md:hidden items-center justify-center font-bold text-sm shadow-xs">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
                 <div>
                     <div class="flex items-center space-x-2">
                         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Aplikasi Keuangan Sekolah</span>
@@ -162,14 +161,24 @@
                 </div>
             </div>
 
-            <!-- Top Right Info & Quick Action -->
+            <!-- Top Right Info & Logout Action -->
             <div class="flex items-center space-x-3">
                 <div class="hidden lg:flex flex-col text-right pr-2">
                     <span class="text-xs font-semibold text-slate-700" id="liveClockDate">{{ date('d M Y') }}</span>
                     <span class="text-[11px] text-slate-400 font-mono">Zona Waktu: WIB</span>
                 </div>
+                
+                <!-- Quick Logout for Mobile Header -->
+                <form action="{{ route('logout') }}" method="POST" class="md:hidden">
+                    @csrf
+                    <button type="submit" title="Keluar" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg text-xs font-bold flex items-center space-x-1 border border-rose-200">
+                        <i class="fa-solid fa-power-off"></i>
+                        <span>Keluar</span>
+                    </button>
+                </form>
+
                 @if(auth('petugas')->check())
-                    <a href="{{ route('transaksi.index') }}" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition active:scale-95">
+                    <a href="{{ route('transaksi.index') }}" class="hidden sm:inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition active:scale-95">
                         <i class="fa-solid fa-plus-circle text-xs"></i>
                         <span>Entri Bayar</span>
                     </a>
@@ -177,22 +186,8 @@
             </div>
         </header>
 
-        <!-- Mobile Drawer Navigation -->
-        <div id="mobileSidebar" class="hidden md:hidden bg-slate-900 text-white p-4 border-b border-slate-800 space-y-1">
-            <a href="{{ route('dashboard') }}" class="block px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white' : 'text-slate-300' }}">Dashboard Utama</a>
-            <a href="{{ route('transaksi.index') }}" class="block px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('transaksi.index') ? 'bg-blue-600 text-white' : 'text-slate-300' }}">Entri Pembayaran SPP</a>
-            <a href="{{ route('transaksi.history') }}" class="block px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('transaksi.history') ? 'bg-blue-600 text-white' : 'text-slate-300' }}">Riwayat Transaksi</a>
-            @if(auth('petugas')->check() && auth('petugas')->user()->level === 'admin')
-                <div class="pt-2 text-[10px] text-slate-400 uppercase font-bold px-3">Admin Data</div>
-                <a href="{{ route('siswa.index') }}" class="block px-3 py-1.5 rounded-lg text-xs text-slate-300">Data Siswa</a>
-                <a href="{{ route('kelas.index') }}" class="block px-3 py-1.5 rounded-lg text-xs text-slate-300">Data Kelas</a>
-                <a href="{{ route('spp.index') }}" class="block px-3 py-1.5 rounded-lg text-xs text-slate-300">Tarif SPP</a>
-                <a href="{{ route('laporan.index') }}" class="block px-3 py-1.5 rounded-lg text-xs text-slate-300">Rekap Laporan</a>
-            @endif
-        </div>
-
         <!-- Content Body Wrapper -->
-        <main class="flex-1 p-4 sm:p-7 max-w-7xl w-full">
+        <main class="flex-1 p-4 sm:p-7 max-w-7xl w-full pb-24 md:pb-8">
             <!-- Flash Message Alerts -->
             @if(session('success'))
                 <div class="mb-5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl flex items-center space-x-3 shadow-xs">
@@ -212,10 +207,70 @@
         </main>
 
         <!-- Modern Footer -->
-        <footer class="bg-white border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-400">
+        <footer class="bg-white border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-400 mb-16 md:mb-0">
             SIM Pembayaran SPP &bull; SMK JAKARTA PUSAT 1 &bull; Jl. Abdul Muis No. 44, Gambir, Jakarta Pusat &bull; &copy; {{ date('Y') }}
         </footer>
     </div>
+
+    <!-- 3. MOBILE MODERN BOTTOM NAVIGATION BAR (APP NATIVE STYLE) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-50 px-2 py-1.5 shadow-lg">
+        <div class="flex items-center justify-around">
+            @if(auth('petugas')->check())
+                <!-- Menu Dashboard -->
+                <a href="{{ route('dashboard') }}" class="flex flex-col items-center py-1 px-2.5 rounded-xl transition {{ request()->routeIs('dashboard') ? 'text-blue-600 font-bold' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
+                    <span class="text-[10px]">Dashboard</span>
+                </a>
+
+                <!-- Menu Entri Bayar -->
+                <a href="{{ route('transaksi.index') }}" class="flex flex-col items-center py-1 px-2.5 rounded-xl transition {{ request()->routeIs('transaksi.index') ? 'text-blue-600 font-bold' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-cash-register text-base mb-0.5"></i>
+                    <span class="text-[10px]">Entri SPP</span>
+                </a>
+
+                <!-- Menu History -->
+                <a href="{{ route('transaksi.history') }}" class="flex flex-col items-center py-1 px-2.5 rounded-xl transition {{ request()->routeIs('transaksi.history') ? 'text-blue-600 font-bold' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-receipt text-base mb-0.5"></i>
+                    <span class="text-[10px]">Kuitansi</span>
+                </a>
+
+                <!-- Menu Rekap Laporan -->
+                <a href="{{ route('laporan.index') }}" class="flex flex-col items-center py-1 px-2.5 rounded-xl transition {{ request()->routeIs('laporan.*') ? 'text-blue-600 font-bold' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-file-invoice-dollar text-base mb-0.5"></i>
+                    <span class="text-[10px]">Rekap</span>
+                </a>
+
+                @if(auth('petugas')->user()->level === 'admin')
+                    <!-- Menu Master Siswa untuk Admin -->
+                    <a href="{{ route('siswa.index') }}" class="flex flex-col items-center py-1 px-2.5 rounded-xl transition {{ request()->routeIs('siswa.*') ? 'text-blue-600 font-bold' : 'text-slate-500' }}">
+                        <i class="fa-solid fa-user-graduate text-base mb-0.5"></i>
+                        <span class="text-[10px]">Siswa</span>
+                    </a>
+                @endif
+            @else
+                <!-- Menu Khusus Mobile Siswa -->
+                <a href="{{ route('siswa.history') }}" class="flex flex-col items-center py-1 px-3 rounded-xl text-blue-600 font-bold">
+                    <i class="fa-solid fa-wallet text-base mb-0.5"></i>
+                    <span class="text-[10px]">Tagihan SPP</span>
+                </a>
+
+                <a href="#tabelRiwayat" class="flex flex-col items-center py-1 px-3 rounded-xl text-slate-500">
+                    <i class="fa-solid fa-clock-rotate-left text-base mb-0.5"></i>
+                    <span class="text-[10px]">Riwayat</span>
+                </a>
+
+                <a href="#matriksBulan" class="flex flex-col items-center py-1 px-3 rounded-xl text-slate-500">
+                    <i class="fa-solid fa-calendar-check text-base mb-0.5"></i>
+                    <span class="text-[10px]">12 Bulan</span>
+                </a>
+
+                <a href="{{ route('siswa.kartu_spp', auth('siswa')->user()->nisn) }}" target="_blank" class="flex flex-col items-center py-1 px-3 rounded-xl text-emerald-600 font-semibold">
+                    <i class="fa-solid fa-print text-base mb-0.5"></i>
+                    <span class="text-[10px]">Cetak Kartu</span>
+                </a>
+            @endif
+        </div>
+    </nav>
 
 </body>
 </html>
