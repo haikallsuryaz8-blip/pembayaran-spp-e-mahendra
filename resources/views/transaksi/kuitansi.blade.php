@@ -3,489 +3,397 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuitansi SPP - {{ $pembayaran->siswa->nama ?? 'Siswa' }} - SMK JAKARTA PUSAT 1</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <title>Kwitansi Pembayaran SPP - {{ $pembayaran->siswa->nama ?? 'Siswa' }}</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        @page {
+            size: A4 portrait;
+            margin: 15mm;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Times New Roman", Times, serif;
+        }
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-            min-height: 100vh;
-            padding: 28px 16px;
+            background-color: #f3f4f6;
+            color: #000;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        .action-bar {
+        .no-print {
+            margin-bottom: 20px;
             display: flex;
-            gap: 12px;
-            margin-bottom: 22px;
+            gap: 10px;
         }
-        .btn-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 22px;
-            font-size: 13.5px;
-            font-weight: 700;
-            border-radius: 10px;
-            border: none;
+        .btn {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 8px 18px;
+            border-radius: 4px;
             cursor: pointer;
-            transition: all 0.15s ease;
-            text-decoration: none;
+            border: 1px solid #999;
         }
         .btn-print {
-            background: #0f172a;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-        }
-        .btn-print:hover {
-            background: #1e293b;
-            transform: translateY(-1px);
+            background-color: #1e3a8a;
+            color: #fff;
+            border: none;
         }
         .btn-close {
-            background: #ffffff;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-        }
-        .btn-close:hover {
-            background: #f8fafc;
-            color: #0f172a;
+            background-color: #fff;
+            color: #333;
         }
 
-        /* Lembar Dokumen Kuitansi Resmi */
-        .invoice-sheet {
-            background: #ffffff;
-            width: 680px;
+        /* Lembar Kwitansi Fisik Asli */
+        .kwitansi-paper {
+            background-color: #fff;
+            width: 780px;
             max-width: 100%;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-            padding: 36px 42px;
-            position: relative;
-            overflow: hidden;
+            padding: 30px 40px;
+            border: 2px solid #000;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
 
-        /* Aksen garis watermark atas */
-        .invoice-sheet::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, #2563eb, #38bdf8, #059669);
+        /* Kop Surat Resmi */
+        .kop-table {
+            width: 100%;
+            border-bottom: 3px double #000;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
         }
-
-        /* Kop Surat Sekolah */
-        .kop-surat {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #0f172a;
-            margin-bottom: 24px;
+        .kop-logo-cell {
+            width: 75px;
+            text-align: center;
+            vertical-align: middle;
         }
-        .kop-logo {
-            width: 64px;
-            height: 64px;
-            background: #0f172a;
-            color: #ffffff;
-            border-radius: 12px;
+        .emblem-logo {
+            width: 65px;
+            height: 65px;
+            border: 2px solid #000;
+            border-radius: 50%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
-            font-family: 'Space Grotesk', sans-serif;
-            flex-shrink: 0;
+            font-weight: bold;
+            font-size: 16px;
             line-height: 1.1;
+            margin: 0 auto;
         }
-        .kop-logo span:first-child {
-            font-size: 20px;
+        .emblem-sub {
+            font-size: 8px;
             letter-spacing: 0.5px;
         }
-        .kop-logo span:last-child {
-            font-size: 8.5px;
-            font-weight: 600;
-            opacity: 0.75;
+        .kop-text-cell {
+            text-align: center;
+            vertical-align: middle;
+        }
+        .kop-header-1 {
+            font-size: 14px;
+            font-weight: normal;
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
-        .kop-detail {
-            flex-grow: 1;
-        }
-        .kop-instansi {
-            font-size: 11px;
-            font-weight: 700;
-            color: #64748b;
-            letter-spacing: 1.5px;
+        .kop-header-2 {
+            font-size: 18px;
+            font-weight: bold;
             text-transform: uppercase;
-            margin-bottom: 2px;
+            letter-spacing: 1.5px;
+            margin: 2px 0;
         }
-        .kop-nama {
-            font-size: 21px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.3px;
-        }
-        .kop-alamat {
+        .kop-header-alamat {
             font-size: 11px;
-            color: #475569;
-            margin-top: 4px;
-            line-height: 1.45;
+            line-height: 1.35;
         }
 
-        /* Bar Judul Kuitansi & Status Lunas */
-        .receipt-header {
+        /* Judul Kwitansi */
+        .title-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .title-text {
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: underline;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .nomor-surat {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* Form Isian Format Titik Dua Blanko Kwitansi Asli */
+        .isi-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .isi-table td {
+            vertical-align: top;
+            padding: 3px 0;
+        }
+        .col-label {
+            width: 210px;
+        }
+        .col-colon {
+            width: 20px;
+            text-align: center;
+        }
+        .col-val {
+            font-weight: normal;
+        }
+        .bold-val {
+            font-weight: bold;
+        }
+        .terbilang-box {
+            font-style: italic;
+            background: #fafafa;
+            border: 1px dashed #777;
+            padding: 4px 8px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        /* Bagian Bawah: Terbilang & Tanda Tangan */
+        .bottom-section {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-bottom: 24px;
+            margin-top: 15px;
         }
-        .receipt-title-box h2 {
-            font-size: 17px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.2px;
-        }
-        .receipt-title-box p {
-            font-size: 11.5px;
-            color: #64748b;
-            margin-top: 3px;
-        }
-        .badge-verified {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #ecfdf5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
-            padding: 6px 14px;
-            border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-        .badge-verified::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: #10b981;
-            border-radius: 50%;
-        }
-
-        /* Metadata Ringkas */
-        .meta-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 12px 18px;
-            margin-bottom: 24px;
-            gap: 12px;
-        }
-        .meta-col {
-            display: flex;
-            flex-direction: column;
-        }
-        .meta-label {
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: #64748b;
-            margin-bottom: 3px;
-        }
-        .meta-val {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #0f172a;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        /* Tabel Rincian Pembayaran Elegan */
-        .billing-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 24px;
-        }
-        .billing-table th {
-            text-align: left;
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #475569;
-            padding: 10px 14px;
-            border-bottom: 2px solid #e2e8f0;
-            background: #fafafa;
-        }
-        .billing-table td {
-            padding: 13px 14px;
-            font-size: 12.5px;
-            border-bottom: 1px solid #f1f5f9;
-            vertical-align: top;
-        }
-        .billing-table tr:last-child td {
-            border-bottom: 2px solid #0f172a;
-        }
-        .billing-item-name {
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 3px;
-        }
-        .billing-item-sub {
-            font-size: 11px;
-            color: #64748b;
-            line-height: 1.4;
-        }
-
-        /* Kotak Total Pelunasan */
-        .amount-summary {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 32px;
-        }
-        .amount-box {
-            width: 320px;
-        }
-        .amount-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12.5px;
-            padding: 6px 0;
-            color: #475569;
-        }
-        .amount-row.total-highlight {
-            border-top: 2px solid #0f172a;
-            margin-top: 6px;
-            padding-top: 10px;
-            font-size: 15px;
-            font-weight: 800;
-            color: #0f172a;
-        }
-        .total-nominal {
+        .nominal-badge {
+            border: 2px solid #000;
+            padding: 10px 18px;
             font-size: 20px;
-            font-weight: 800;
-            color: #0f172a;
-            font-family: 'Space Grotesk', sans-serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: #fff;
+            display: inline-block;
+        }
+        .stempel-lunas {
+            border: 2px solid #b91c1c;
+            color: #b91c1c;
+            padding: 4px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-top: 6px;
+            transform: rotate(-3deg);
         }
 
-        /* Kolom Tanda Tangan */
-        .signatures-wrapper {
+        /* Tanda Tangan */
+        .ttd-wrapper {
             display: flex;
-            justify-content: space-between;
-            padding-top: 12px;
-            margin-top: 12px;
-        }
-        .sig-col {
-            width: 220px;
+            gap: 40px;
             text-align: center;
         }
-        .sig-role {
-            font-size: 11px;
-            font-weight: 600;
-            color: #64748b;
-            margin-bottom: 60px;
-            line-height: 1.4;
-        }
-        .sig-name {
+        .ttd-box {
+            width: 190px;
             font-size: 12.5px;
-            font-weight: 700;
-            color: #0f172a;
-            border-bottom: 1.5px solid #0f172a;
-            padding-bottom: 4px;
-            margin-bottom: 4px;
         }
-        .sig-sub {
-            font-size: 10px;
-            color: #64748b;
+        .ttd-space {
+            height: 60px;
+        }
+        .ttd-name {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .ttd-nip {
+            font-size: 11px;
+            margin-top: 2px;
         }
 
-        /* Footer Nota */
-        .receipt-footer {
-            margin-top: 36px;
-            padding-top: 14px;
-            border-top: 1px dashed #cbd5e1;
+        .footer-note {
+            margin-top: 25px;
+            padding-top: 8px;
+            border-top: 1px solid #ccc;
+            font-size: 10px;
+            font-style: italic;
+            color: #444;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            font-size: 10.5px;
-            color: #94a3b8;
         }
 
-        /* Mode Print */
         @media print {
             body {
-                background: #ffffff;
+                background: #fff;
                 padding: 0;
             }
-            .action-bar { display: none !important; }
-            .invoice-sheet {
-                border: none;
+            .no-print {
+                display: none !important;
+            }
+            .kwitansi-paper {
                 box-shadow: none;
-                padding: 0;
+                border: 2px solid #000;
                 width: 100%;
                 max-width: 100%;
-                border-radius: 0;
+                padding: 20px 25px;
             }
-            .invoice-sheet::before { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Tombol Aksi (Hanya di Layar) -->
-    <div class="action-bar no-print">
-        <button class="btn-action btn-print" onclick="window.print()">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
-                <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
-            </svg>
-            Cetak Kuitansi Resmi / PDF
-        </button>
-        <button class="btn-action btn-close" onclick="window.close()">Tutup Jendela</button>
+    <!-- Tombol Navigasi Cetak -->
+    <div class="no-print">
+        <button class="btn btn-print" onclick="window.print()">Cetak Kwitansi (Print / PDF)</button>
+        <button class="btn btn-close" onclick="window.close()">Tutup</button>
     </div>
 
-    <!-- Lembar Dokumen Kuitansi Resmi -->
-    <div class="invoice-sheet">
+    <!-- Lembar Dokumen Kwitansi Resmi Sekolah -->
+    <div class="kwitansi-paper">
 
-        <!-- Kop Surat Resmi Sekolah -->
-        <div class="kop-surat">
-            <div class="kop-logo">
-                <span>JP1</span>
-                <span>JAKPUS</span>
-            </div>
-            <div class="kop-detail">
-                <div class="kop-instansi">Pemerintah Provinsi DKI Jakarta &bull; Dinas Pendidikan</div>
-                <div class="kop-nama">SMK JAKARTA PUSAT 1</div>
-                <div class="kop-alamat">
-                    Jl. Abdul Muis No. 44, Petojo Selatan, Gambir, Jakarta Pusat 10160 &bull; Telp. (021) 3843975<br>
-                    Website: www.smkjakartapusat1.sch.id &bull; NPSN: 20100108
-                </div>
-            </div>
-        </div>
-
-        <!-- Judul & Status Dokumen -->
-        <div class="receipt-header">
-            <div class="receipt-title-box">
-                <h2>BUKTI PEMBAYARAN IURAN SPP</h2>
-                <p>Dokumen tanda bukti penerimaan kas resmi yang disahkan oleh Loket Tata Usaha.</p>
-            </div>
-            <div>
-                <span class="badge-verified">LUNAS &bull; TERVERIFIKASI</span>
-            </div>
-        </div>
-
-        <!-- Metadata Transaksi -->
-        <div class="meta-strip">
-            <div class="meta-col">
-                <span class="meta-label">Nomor Kuitansi</span>
-                <span class="meta-val">SPP/{{ date('Y', strtotime($pembayaran->tgl_bayar)) }}/{{ str_pad($pembayaran->id_pembayaran, 5, '0', STR_PAD_LEFT) }}</span>
-            </div>
-            <div class="meta-col">
-                <span class="meta-label">Tanggal Bayar</span>
-                <span class="meta-val">{{ \Carbon\Carbon::parse($pembayaran->tgl_bayar)->locale('id')->isoFormat('D MMMM Y') }}</span>
-            </div>
-            <div class="meta-col">
-                <span class="meta-label">Waktu Transaksi (WIB)</span>
-                <span class="meta-val">{{ \Carbon\Carbon::parse($pembayaran->created_at)->timezone('Asia/Jakarta')->locale('id')->isoFormat('D MMM Y, HH:mm') }} WIB</span>
-            </div>
-        </div>
-
-        <!-- Rincian Siswa & Pembayaran -->
-        <table class="billing-table">
-            <thead>
-                <tr>
-                    <th style="width: 50%;">Keterangan & Rincian Tagihan</th>
-                    <th style="width: 25%;">Identitas Siswa</th>
-                    <th style="width: 25%; text-align: right;">Jumlah</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <div class="billing-item-name">Sumbangan Pembinaan Pendidikan (SPP)</div>
-                        <div class="billing-item-sub">
-                            Periode Bulan: <strong>{{ $pembayaran->bulan_dibayar }} {{ $pembayaran->tahun_dibayar }}</strong><br>
-                            Metode Bayar: <strong>{{ $pembayaran->metode_pembayaran ?: 'Tunai' }}</strong>
-                            @if($pembayaran->nomor_referensi)
-                                &bull; Ref: <code>{{ $pembayaran->nomor_referensi }}</code>
-                            @endif
-                            <br>Kasir Penerima: {{ $pembayaran->petugas->nama_petugas ?? 'Kasir TU' }}
-                        </div>
-                    </td>
-                    <td>
-                        <div class="billing-item-name">{{ $pembayaran->siswa->nama ?? '-' }}</div>
-                        <div class="billing-item-sub">
-                            NISN: {{ $pembayaran->nisn }}<br>
-                            NIS: {{ $pembayaran->siswa->nis ?? '-' }}<br>
-                            Kelas: {{ $pembayaran->siswa->kelas->nama_kelas ?? '-' }}<br>
-                            Jurusan: {{ $pembayaran->siswa->kelas->kompetensi_keahlian ?? '-' }}
-                        </div>
-                    </td>
-                    <td style="text-align: right; font-weight: 700; color: #0f172a; font-family: 'Space Grotesk', sans-serif;">
-                        Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}
-                    </td>
-                </tr>
-            </tbody>
+        <!-- Kop Surat Lembaga Sekolah -->
+        <table class="kop-table">
+            <tr>
+                <td class="kop-logo-cell">
+                    <div class="emblem-logo">
+                        <span>JP 1</span>
+                        <span class="emblem-sub">SMK</span>
+                    </div>
+                </td>
+                <td class="kop-text-cell">
+                    <div class="kop-header-1">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div>
+                    <div class="kop-header-1">DINAS PENDIDIKAN MENENGAH DAN KEJURUAN</div>
+                    <div class="kop-header-2">SMK JAKARTA PUSAT 1</div>
+                    <div class="kop-header-alamat">
+                        Jl. Abdul Muis No. 44, RT.3/RW.8, Petojo Selatan, Kec. Gambir, Kota Jakarta Pusat 10160<br>
+                        Telp. (021) 3843975 | NPSN: 20100108 | Website: www.smkjakartapusat1.sch.id
+                    </div>
+                </td>
+            </tr>
         </table>
 
-        <!-- Ringkasan Angka Pelunasan -->
-        <div class="amount-summary">
-            <div class="amount-box">
-                <div class="amount-row">
-                    <span>Subtotal Tagihan:</span>
-                    <span style="font-weight: 600;">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
+        <!-- Judul Dokumen & Nomor Agenda -->
+        <div class="title-section">
+            <div class="title-text">KWITANSI BUKTI PEMBAYARAN SPP</div>
+            <div class="nomor-surat">
+                Nomor: SPP/{{ date('Y', strtotime($pembayaran->tgl_bayar)) }}/{{ str_pad($pembayaran->id_pembayaran, 5, '0', STR_PAD_LEFT) }}
+            </div>
+        </div>
+
+        <!-- Tabel Isian Standar Kwitansi Sekolah -->
+        <table class="isi-table">
+            <tr>
+                <td class="col-label">Telah Terima Dari</td>
+                <td class="col-colon">:</td>
+                <td class="col-val bold-val">{{ strtoupper($pembayaran->siswa->nama ?? '-') }}</td>
+            </tr>
+            <tr>
+                <td class="col-label">Nomor Induk Siswa (NISN / NIS)</td>
+                <td class="col-colon">:</td>
+                <td class="col-val">{{ $pembayaran->nisn }} / {{ $pembayaran->siswa->nis ?? '-' }}</td>
+            </tr>
+            <tr>
+                <td class="col-label">Kelas / Jurusan</td>
+                <td class="col-colon">:</td>
+                <td class="col-val">{{ $pembayaran->siswa->kelas->nama_kelas ?? '-' }} &mdash; {{ $pembayaran->siswa->kelas->kompetensi_keahlian ?? '-' }}</td>
+            </tr>
+            <tr>
+                <td class="col-label">Uang Sejumlah</td>
+                <td class="col-colon">:</td>
+                <td class="col-val">
+                    <div class="terbilang-box">
+                        # {{ ucwords(terbilang_rupiah($pembayaran->jumlah_bayar)) }} Rupiah #
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-label">Untuk Pembayaran</td>
+                <td class="col-colon">:</td>
+                <td class="col-val">
+                    Iuran Sumbangan Pembinaan Pendidikan (SPP) Bulan <strong>{{ $pembayaran->bulan_dibayar }} {{ $pembayaran->tahun_dibayar }}</strong>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-label">Metode Pembayaran</td>
+                <td class="col-colon">:</td>
+                <td class="col-val">
+                    {{ $pembayaran->metode_pembayaran ?: 'Tunai' }}
+                    @if($pembayaran->nomor_referensi)
+                        (Ref: {{ $pembayaran->nomor_referensi }})
+                    @endif
+                </td>
+            </tr>
+            <tr>
+                <td class="col-label">Waktu Transaksi Masuk</td>
+                <td class="col-colon">:</td>
+                <td class="col-val">
+                    {{ \Carbon\Carbon::parse($pembayaran->created_at)->timezone('Asia/Jakarta')->locale('id')->isoFormat('dddd, D MMMM Y - HH:mm') }} WIB
+                </td>
+            </tr>
+        </table>
+
+        <!-- Total Nominal & Tanda Tangan -->
+        <div class="bottom-section">
+            <div>
+                <div class="nominal-badge">
+                    Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }},-
                 </div>
-                <div class="amount-row">
-                    <span>Biaya Administrasi:</span>
-                    <span style="font-weight: 600; color: #16a34a;">Rp 0 (Gratis)</span>
+                <div>
+                    <span class="stempel-lunas">✓ LUNAS</span>
                 </div>
-                <div class="amount-row total-highlight">
-                    <span>TOTAL DIBAYAR:</span>
-                    <span class="total-nominal">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
+            </div>
+
+            <div class="ttd-wrapper">
+                <div class="ttd-box">
+                    <div>Penyetor / Siswa,</div>
+                    <div class="ttd-space"></div>
+                    <div class="ttd-name">( {{ $pembayaran->siswa->nama ?? '.....................' }} )</div>
+                    <div class="ttd-nip">NISN: {{ $pembayaran->nisn }}</div>
+                </div>
+
+                <div class="ttd-box">
+                    <div>Jakarta, {{ \Carbon\Carbon::parse($pembayaran->tgl_bayar)->locale('id')->isoFormat('D MMMM Y') }}</div>
+                    <div>Petugas Tata Usaha / Keuangan,</div>
+                    <div class="ttd-space"></div>
+                    <div class="ttd-name">( {{ $pembayaran->petugas->nama_petugas ?? 'Petugas TU' }} )</div>
+                    <div class="ttd-nip">SMK JAKARTA PUSAT 1</div>
                 </div>
             </div>
         </div>
 
-        <!-- Tanda Tangan Dual Approval -->
-        <div class="signatures-wrapper">
-            <div class="sig-col">
-                <div class="sig-role">
-                    Penerima / Siswa,<br>
-                    Tanda tangan bukti setor
-                </div>
-                <div class="sig-name">{{ $pembayaran->siswa->nama ?? 'Siswa Bersangkutan' }}</div>
-                <div class="sig-sub">NISN: {{ $pembayaran->nisn }}</div>
-            </div>
-            <div class="sig-col">
-                <div class="sig-role">
-                    Petugas Loket TU / Kasir,<br>
-                    SMK JAKARTA PUSAT 1
-                </div>
-                <div class="sig-name">{{ $pembayaran->petugas->nama_petugas ?? 'Bagian Keuangan TU' }}</div>
-                <div class="sig-sub">Valid & Sah oleh Sistem Keuangan</div>
-            </div>
-        </div>
-
-        <!-- Footer Dokumen -->
-        <div class="receipt-footer">
-            <div>
-                Simpan kuitansi ini sebagai bukti pembayaran yang sah &bull; Dicetak secara otomatis melalui SIM SPP Online
-            </div>
-            <div>
-                &copy; {{ date('Y') }} SMK JAKARTA PUSAT 1
-            </div>
+        <!-- Catatan Footer -->
+        <div class="footer-note">
+            <span>Perhatian: Kuitansi ini adalah bukti pembayaran yang sah dari Loket Keuangan SMK Jakarta Pusat 1.</span>
+            <span>SIM SPP Online &bull; T.A 2026/2027</span>
         </div>
 
     </div>
 
 </body>
 </html>
+<?php
+function terbilang_rupiah($angka) {
+    $angka = abs((float)$angka);
+    $baca = array('', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas');
+    $terbilang = '';
+    if ($angka < 12) {
+        $terbilang = ' ' . $baca[$angka];
+    } else if ($angka < 20) {
+        $terbilang = terbilang_rupiah($angka - 10) . ' belas';
+    } else if ($angka < 100) {
+        $terbilang = terbilang_rupiah(floor($angka / 10)) . ' puluh' . terbilang_rupiah($angka % 10);
+    } else if ($angka < 200) {
+        $terbilang = ' seratus' . terbilang_rupiah($angka - 100);
+    } else if ($angka < 1000) {
+        $terbilang = terbilang_rupiah(floor($angka / 100)) . ' ratus' . terbilang_rupiah($angka % 100);
+    } else if ($angka < 2000) {
+        $terbilang = ' seribu' . terbilang_rupiah($angka - 1000);
+    } else if ($angka < 1000000) {
+        $terbilang = terbilang_rupiah(floor($angka / 1000)) . ' ribu' . terbilang_rupiah($angka % 1000);
+    } else if ($angka < 1000000000) {
+        $terbilang = terbilang_rupiah(floor($angka / 1000000)) . ' juta' . terbilang_rupiah($angka % 1000000);
+    }
+    return trim($terbilang);
+}
+?>
