@@ -236,20 +236,20 @@
                 <div class="grid grid-cols-3 gap-2">
                     <button type="button" onclick="selectChannel('qris')" id="btnQris" class="p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition">
                         <i class="fa-solid fa-qrcode text-xl mb-1 text-blue-600"></i>
-                        <span>QRIS Resmi</span>
+                        <span>QRIS (All Payment)</span>
                     </button>
-                    <button type="button" onclick="selectChannel('bca')" id="btnBca" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition">
-                        <i class="fa-solid fa-building-columns text-xl mb-1 text-slate-500"></i>
-                        <span>Bank BCA</span>
+                    <button type="button" onclick="selectChannel('debit')" id="btnDebit" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition">
+                        <i class="fa-solid fa-credit-card text-xl mb-1 text-slate-500"></i>
+                        <span>Kartu Debit (EDC)</span>
                     </button>
-                    <button type="button" onclick="selectChannel('mandiri')" id="btnMandiri" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition">
-                        <i class="fa-solid fa-money-check-dollar text-xl mb-1 text-slate-500"></i>
-                        <span>Bank Mandiri</span>
+                    <button type="button" onclick="selectChannel('kredit')" id="btnKredit" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition">
+                        <i class="fa-brands fa-cc-visa text-xl mb-1 text-slate-500"></i>
+                        <span>Kartu Kredit (EDC)</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Box Tampilan QRIS -->
+            <!-- Box Tampilan QRIS (All Payment) -->
             <div id="qrisSection" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
                 <div class="inline-block bg-white p-3 rounded-2xl shadow-sm border border-slate-200 mb-3">
                     <!-- SVG QRIS Dummy Standar Indonesia -->
@@ -280,36 +280,63 @@
                         <rect x="70" y="84" width="18" height="6" fill="#0f172a"/>
                     </svg>
                 </div>
-                <div class="text-xs font-bold text-slate-800">QRIS STANDAR PEMBAYARAN SPP</div>
+                <div class="text-xs font-bold text-slate-800">QRIS STANDAR NASIONAL (ALL PAYMENT)</div>
                 <div class="text-[11px] text-slate-500 font-mono mt-0.5">NMID: ID10293847561 &bull; SMK JAKARTA PUSAT 1</div>
-                <p class="text-[11px] text-slate-400 mt-2">Dapat dipindai melalui BCA, Mandiri, BRI, BNI, GoPay, OVO, Dana, ShopeePay</p>
+                <p class="text-[11px] text-slate-500 mt-2">Bisa scan dari m-Banking BCA, Mandiri, BRI, BNI, Jago, serta e-Wallet GoPay, OVO, Dana, ShopeePay</p>
             </div>
 
-            <!-- Box Transfer BCA -->
-            <div id="bcaSection" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                <div class="text-xs text-slate-500">Nomor Rekening Virtual / Kas Sekolah:</div>
-                <div class="flex items-center justify-between mt-1">
-                    <span class="text-lg font-bold text-slate-900 font-mono tracking-wider">8271 0098 3412</span>
-                    <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Bank BCA</span>
+            <!-- Box Kartu Debit (Gesek Mesin EDC Kasir) -->
+            <div id="debitSection" class="hidden bg-slate-900 text-white rounded-2xl p-5 shadow-inner relative overflow-hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-microchip text-amber-300 text-base"></i>
+                        <span>Debit Card / Gesek EDC Kasir</span>
+                    </span>
+                    <span class="text-xs font-bold text-slate-400">GPN / Mastercard</span>
                 </div>
-                <div class="text-xs text-slate-600 mt-1">Atas Nama: <strong>SMK JAKARTA PUSAT 1 (SPP)</strong></div>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-left space-y-2">
+                    <div class="text-xs text-slate-300">
+                        <i class="fa-solid fa-circle-info text-blue-400 mr-1.5"></i>
+                        <strong>Prosedur Gesek Kartu Debit:</strong>
+                    </div>
+                    <ol class="text-[11px] text-slate-400 space-y-1 list-decimal list-inside leading-relaxed">
+                        <li>Bawa kartu ATM/Debit (BCA, Mandiri, BRI, BNI, Bank DKI) ke loket Tata Usaha.</li>
+                        <li>Petugas akan memasukkan nominal SPP ke mesin EDC Kasir.</li>
+                        <li>Gesek/Insert kartu ke terminal EDC dan masukkan PIN kartu Anda dengan aman.</li>
+                        <li>Struk transaksi EDC dan Kuitansi SPP resmi langsung diterbitkan kasir.</li>
+                    </ol>
+                </div>
             </div>
 
-            <!-- Box Transfer Mandiri -->
-            <div id="mandiriSection" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                <div class="text-xs text-slate-500">Nomor Rekening Giro Sekolah:</div>
-                <div class="flex items-center justify-between mt-1">
-                    <span class="text-lg font-bold text-slate-900 font-mono tracking-wider">123 0098 7654 32</span>
-                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Mandiri</span>
+            <!-- Box Kartu Kredit (Gesek / Tap EDC Kasir) -->
+            <div id="kreditSection" class="hidden bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-inner">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-wifi rotate-90 text-sky-300"></i>
+                        <span>Contactless / Gesek Kartu Kredit</span>
+                    </span>
+                    <div class="flex items-center space-x-1.5 text-base">
+                        <i class="fa-brands fa-cc-visa text-blue-400"></i>
+                        <i class="fa-brands fa-cc-mastercard text-amber-500"></i>
+                        <i class="fa-brands fa-cc-jcb text-emerald-400"></i>
+                    </div>
                 </div>
-                <div class="text-xs text-slate-600 mt-1">Atas Nama: <strong>BENDAHARA SMK JAKARTA PUSAT 1</strong></div>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-left space-y-2">
+                    <div class="text-xs text-slate-300">
+                        <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>
+                        <strong>Dukungan Pembayaran Kartu Kredit:</strong>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Menerima seluruh kartu kredit berlogo Visa, MasterCard, dan JCB untuk pembayaran iuran SPP. Biaya administrasi gesek 0% (Gratis ditanggung sekolah).
+                    </p>
+                </div>
             </div>
 
             <!-- Rincian Nominal Wajib Bayar -->
             <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 flex items-center justify-between">
                 <div>
                     <span class="text-[11px] text-blue-600 font-semibold block">Nominal Tagihan SPP:</span>
-                    <span class="text-base font-bold text-slate-900">Rp {{ number_format($siswa->spp->nominal, 0, ',', '.') }} / Bulan</span>
+                    <span class="text-base font-bold text-slate-900 font-mono">Rp {{ number_format($siswa->spp->nominal, 0, ',', '.') }} / Bulan</span>
                 </div>
                 <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">
                     Bulan {{ $sisaBulanTunggakan > 0 ? 'Tunggakan Aktif' : 'Lunas' }}
@@ -321,9 +348,9 @@
                 <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Kasir TU SMK Jakarta Pusat 1, saya ' . $siswa->nama . ' (NISN: ' . $siswa->nisn . ') ingin konfirmasi pembayaran SPP sebesar Rp ' . number_format($siswa->spp->nominal, 0, ',', '.')) }}" target="_blank"
                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-sm transition flex items-center justify-center space-x-2">
                     <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>Kirim Bukti Transfer ke Kasir TU</span>
+                    <span>Konfirmasi ke WhatsApp Loket TU</span>
                 </a>
-                <p class="text-[10px] text-slate-400 mt-2">Setelah transfer/scan QRIS, kasir akan langsung memvalidasi dan mencatat status lunas ke akun Anda.</p>
+                <p class="text-[10px] text-slate-400 mt-2">Pilih QRIS untuk bayar instan dari HP, atau gesek kartu debit/kredit di mesin EDC loket kasir.</p>
             </div>
         </div>
     </div>
@@ -338,29 +365,29 @@
     }
     function selectChannel(ch) {
         const qris = document.getElementById('qrisSection');
-        const bca = document.getElementById('bcaSection');
-        const mandiri = document.getElementById('mandiriSection');
+        const debit = document.getElementById('debitSection');
+        const kredit = document.getElementById('kreditSection');
         const btnQ = document.getElementById('btnQris');
-        const btnB = document.getElementById('btnBca');
-        const btnM = document.getElementById('btnMandiri');
+        const btnD = document.getElementById('btnDebit');
+        const btnK = document.getElementById('btnKredit');
 
         qris.classList.add('hidden');
-        bca.classList.add('hidden');
-        mandiri.classList.add('hidden');
+        debit.classList.add('hidden');
+        kredit.classList.add('hidden');
 
         btnQ.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
-        btnB.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
-        btnM.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
+        btnD.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
+        btnK.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
 
         if (ch === 'qris') {
             qris.classList.remove('hidden');
             btnQ.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition";
-        } else if (ch === 'bca') {
-            bca.classList.remove('hidden');
-            btnB.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition";
-        } else if (ch === 'mandiri') {
-            mandiri.classList.remove('hidden');
-            btnM.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition";
+        } else if (ch === 'debit') {
+            debit.classList.remove('hidden');
+            btnD.className = "p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 text-emerald-700 font-bold text-xs flex flex-col items-center justify-center transition";
+        } else if (ch === 'kredit') {
+            kredit.classList.remove('hidden');
+            btnK.className = "p-3 rounded-xl border-2 border-sky-600 bg-sky-50/50 text-sky-700 font-bold text-xs flex flex-col items-center justify-center transition";
         }
     }
 </script>
