@@ -25,10 +25,17 @@
                 </div>
             </div>
 
-            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-left md:text-right flex-shrink-0">
-                <span class="text-xs text-indigo-200 block font-medium">Tahun Ajaran Aktif</span>
-                <span class="text-xl font-bold text-white block mt-0.5">Tahun {{ $siswa->spp->tahun }}</span>
-                <span class="text-xs text-indigo-300 block">SMK JAKARTA PUSAT 1</span>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button type="button" onclick="openPaymentModal()" 
+                        class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-3 rounded-2xl shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center justify-center space-x-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-qrcode text-base"></i>
+                    <span>Bayar SPP Online (QRIS / Bank)</span>
+                </button>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/20 text-left md:text-right flex-shrink-0">
+                    <span class="text-[11px] text-indigo-200 block font-medium">Tahun Ajaran</span>
+                    <span class="text-lg font-bold text-white block mt-0.5">Tahun {{ $siswa->spp->tahun }}</span>
+                    <span class="text-[10px] text-indigo-300 block">SMK JAKARTA PUSAT 1</span>
+                </div>
             </div>
         </div>
     </div>
@@ -197,10 +204,164 @@
         <div class="text-xs leading-relaxed">
             <h4 class="font-bold text-sm text-amber-950 mb-0.5">Informasi Pembayaran SPP SMK Jakarta Pusat 1:</h4>
             <p>
-                Pembayaran SPP wajib diselesaikan paling lambat tanggal 10 setiap bulannya. Untuk melakukan pembayaran tunai atau meminta slip kuitansi fisik bertanda tangan dan cap basah, silakan kunjungi loket Tata Usaha (TU) dengan menunjukkan NISN Anda.
+                Pembayaran SPP wajib diselesaikan paling lambat tanggal 10 setiap bulannya. Pembayaran dapat dilakukan langsung secara mandiri menggunakan <strong>QRIS Semua Bank/E-Wallet</strong> atau transfer rekening sekolah. Slip kuitansi cetak fisik bertanda tangan kasir dapat diambil di loket Tata Usaha (TU).
             </p>
         </div>
     </div>
 
 </div>
+
+<!-- Modal Interaktif: Bayar SPP Online Mandiri (QRIS / Bank) -->
+<div id="paymentModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative transition-all">
+        <!-- Close Button -->
+        <button onclick="closePaymentModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100 transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <div class="flex items-center space-x-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <h3 class="text-base font-bold text-slate-900">Pembayaran SPP Mandiri</h3>
+                <p class="text-xs text-slate-400">Pilih metode pembayaran non-tunai resmi sekolah</p>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Pilihan Metode -->
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Pilih Kanal Bayar</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectChannel('qris')" id="btnQris" class="p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition">
+                        <i class="fa-solid fa-qrcode text-xl mb-1 text-blue-600"></i>
+                        <span>QRIS Resmi</span>
+                    </button>
+                    <button type="button" onclick="selectChannel('bca')" id="btnBca" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition">
+                        <i class="fa-solid fa-building-columns text-xl mb-1 text-slate-500"></i>
+                        <span>Bank BCA</span>
+                    </button>
+                    <button type="button" onclick="selectChannel('mandiri')" id="btnMandiri" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition">
+                        <i class="fa-solid fa-money-check-dollar text-xl mb-1 text-slate-500"></i>
+                        <span>Bank Mandiri</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Box Tampilan QRIS -->
+            <div id="qrisSection" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+                <div class="inline-block bg-white p-3 rounded-2xl shadow-sm border border-slate-200 mb-3">
+                    <!-- SVG QRIS Dummy Standar Indonesia -->
+                    <svg class="w-44 h-44 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" fill="white"/>
+                        <!-- Top Left Marker -->
+                        <rect x="10" y="10" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
+                        <rect x="17" y="17" width="10" height="10" fill="#0f172a"/>
+                        <!-- Top Right Marker -->
+                        <rect x="66" y="10" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
+                        <rect x="73" y="17" width="10" height="10" fill="#0f172a"/>
+                        <!-- Bottom Left Marker -->
+                        <rect x="10" y="66" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
+                        <rect x="17" y="73" width="10" height="10" fill="#0f172a"/>
+                        <!-- Dummy Data Patterns -->
+                        <rect x="42" y="12" width="6" height="6" fill="#0f172a"/>
+                        <rect x="52" y="12" width="6" height="12" fill="#0f172a"/>
+                        <rect x="42" y="26" width="16" height="6" fill="#0f172a"/>
+                        <rect x="12" y="42" width="12" height="6" fill="#0f172a"/>
+                        <rect x="28" y="42" width="6" height="16" fill="#0f172a"/>
+                        <rect x="42" y="42" width="16" height="16" fill="#2563eb"/>
+                        <rect x="66" y="42" width="10" height="8" fill="#0f172a"/>
+                        <rect x="80" y="42" width="8" height="14" fill="#0f172a"/>
+                        <rect x="42" y="66" width="8" height="22" fill="#0f172a"/>
+                        <rect x="56" y="66" width="14" height="6" fill="#0f172a"/>
+                        <rect x="76" y="66" width="12" height="12" fill="#0f172a"/>
+                        <rect x="56" y="78" width="8" height="10" fill="#0f172a"/>
+                        <rect x="70" y="84" width="18" height="6" fill="#0f172a"/>
+                    </svg>
+                </div>
+                <div class="text-xs font-bold text-slate-800">QRIS STANDAR PEMBAYARAN SPP</div>
+                <div class="text-[11px] text-slate-500 font-mono mt-0.5">NMID: ID10293847561 &bull; SMK JAKARTA PUSAT 1</div>
+                <p class="text-[11px] text-slate-400 mt-2">Dapat dipindai melalui BCA, Mandiri, BRI, BNI, GoPay, OVO, Dana, ShopeePay</p>
+            </div>
+
+            <!-- Box Transfer BCA -->
+            <div id="bcaSection" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <div class="text-xs text-slate-500">Nomor Rekening Virtual / Kas Sekolah:</div>
+                <div class="flex items-center justify-between mt-1">
+                    <span class="text-lg font-bold text-slate-900 font-mono tracking-wider">8271 0098 3412</span>
+                    <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Bank BCA</span>
+                </div>
+                <div class="text-xs text-slate-600 mt-1">Atas Nama: <strong>SMK JAKARTA PUSAT 1 (SPP)</strong></div>
+            </div>
+
+            <!-- Box Transfer Mandiri -->
+            <div id="mandiriSection" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <div class="text-xs text-slate-500">Nomor Rekening Giro Sekolah:</div>
+                <div class="flex items-center justify-between mt-1">
+                    <span class="text-lg font-bold text-slate-900 font-mono tracking-wider">123 0098 7654 32</span>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Mandiri</span>
+                </div>
+                <div class="text-xs text-slate-600 mt-1">Atas Nama: <strong>BENDAHARA SMK JAKARTA PUSAT 1</strong></div>
+            </div>
+
+            <!-- Rincian Nominal Wajib Bayar -->
+            <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] text-blue-600 font-semibold block">Nominal Tagihan SPP:</span>
+                    <span class="text-base font-bold text-slate-900">Rp {{ number_format($siswa->spp->nominal, 0, ',', '.') }} / Bulan</span>
+                </div>
+                <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">
+                    Bulan {{ $sisaBulanTunggakan > 0 ? 'Tunggakan Aktif' : 'Lunas' }}
+                </span>
+            </div>
+
+            <!-- Konfirmasi WhatsApp Kasir -->
+            <div class="pt-2 text-center">
+                <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Kasir TU SMK Jakarta Pusat 1, saya ' . $siswa->nama . ' (NISN: ' . $siswa->nisn . ') ingin konfirmasi pembayaran SPP sebesar Rp ' . number_format($siswa->spp->nominal, 0, ',', '.')) }}" target="_blank"
+                   class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-sm transition flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Kirim Bukti Transfer ke Kasir TU</span>
+                </a>
+                <p class="text-[10px] text-slate-400 mt-2">Setelah transfer/scan QRIS, kasir akan langsung memvalidasi dan mencatat status lunas ke akun Anda.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openPaymentModal() {
+        document.getElementById('paymentModal').classList.remove('hidden');
+    }
+    function closePaymentModal() {
+        document.getElementById('paymentModal').classList.add('hidden');
+    }
+    function selectChannel(ch) {
+        const qris = document.getElementById('qrisSection');
+        const bca = document.getElementById('bcaSection');
+        const mandiri = document.getElementById('mandiriSection');
+        const btnQ = document.getElementById('btnQris');
+        const btnB = document.getElementById('btnBca');
+        const btnM = document.getElementById('btnMandiri');
+
+        qris.classList.add('hidden');
+        bca.classList.add('hidden');
+        mandiri.classList.add('hidden');
+
+        btnQ.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
+        btnB.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
+        btnM.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center justify-center hover:bg-slate-50 transition";
+
+        if (ch === 'qris') {
+            qris.classList.remove('hidden');
+            btnQ.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition";
+        } else if (ch === 'bca') {
+            bca.classList.remove('hidden');
+            btnB.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition";
+        } else if (ch === 'mandiri') {
+            mandiri.classList.remove('hidden');
+            btnM.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-700 font-bold text-xs flex flex-col items-center justify-center transition";
+        }
+    }
+</script>
 @endsection
