@@ -3,193 +3,171 @@
 @section('title', 'Data Petugas')
 
 @section('content')
-
-<div class="page-header-container">
-    <div>
-        <h1 class="page-header-title">Master Data Petugas</h1>
-        <p class="page-header-desc">Manajemen kredensial pengguna dan pengaturan hak akses level staf tata usaha</p>
-    </div>
-    <div>
-        <button type="button" class="btn btn-pro btn-pro-primary" data-bs-toggle="modal" data-bs-target="#modalTambahPetugas">
-            <i class="bi bi-person-plus"></i>
+<div class="space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800">Data Petugas & Admin</h1>
+            <p class="text-xs text-slate-400">Manajemen akun pengguna sistem untuk Administrator dan Petugas</p>
+        </div>
+        <button onclick="document.getElementById('modalTambah').classList.remove('hidden')"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-md transition flex items-center space-x-2">
+            <i class="fa-solid fa-plus"></i>
             <span>Tambah Petugas</span>
         </button>
     </div>
-</div>
 
-<div class="card-pro">
-    <div class="card-pro-header">
-        <h2 class="card-pro-title">
-            <i class="bi bi-shield-person text-muted"></i>
-            <span>Daftar Pengguna Sistem</span>
-        </h2>
-        <span class="text-muted small">Total: {{ $petugas->total() }} Pengguna</span>
-    </div>
-    <div class="table-responsive">
-        <table class="table-pro">
-            <thead>
-                <tr>
-                    <th style="width: 60px;">ID</th>
-                    <th>Nama Petugas</th>
-                    <th>Username</th>
-                    <th>Tingkat Hak Akses</th>
-                    <th>Status Layanan</th>
-                    <th class="text-center" style="width: 100px;">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($petugas as $p)
-                    <tr>
-                        <td class="text-muted" style="font-size:12px;">#{{ $p->id_petugas }}</td>
-                        <td>
-                            <strong class="text-dark">{{ $p->nama_petugas }}</strong>
-                        </td>
-                        <td>
-                            <code class="text-dark">{{ $p->username }}</code>
-                        </td>
-                        <td>
-                            @if($p->level === 'admin')
-                                <span class="badge-clean badge-clean-primary">Administrator</span>
-                            @else
-                                <span class="badge-clean badge-clean-secondary">Kasir TU</span>
-                            @endif
-                        </td>
-                        <td>
-                            <span class="text-success small fw-medium"><i class="bi bi-dot"></i>Aktif</span>
-                        </td>
-                        <td class="text-center text-nowrap">
-                            <div class="d-inline-flex align-items-center gap-1">
-                                <button type="button" class="btn btn-pro btn-pro-outline btn-sm py-1 px-2" title="Edit"
-                                    data-bs-toggle="modal" data-bs-target="#modalEditPetugas"
-                                    data-id="{{ $p->id_petugas }}"
-                                    data-nama="{{ $p->nama_petugas }}"
-                                    data-username="{{ $p->username }}"
-                                    data-level="{{ $p->level }}">
-                                    <i class="bi bi-pencil text-muted"></i>
+    <!-- Table Card -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200/80 text-xs text-slate-500 uppercase tracking-wider">
+                        <th class="py-3.5 px-4 font-semibold">No</th>
+                        <th class="py-3.5 px-4 font-semibold">Nama Petugas</th>
+                        <th class="py-3.5 px-4 font-semibold">Username</th>
+                        <th class="py-3.5 px-4 font-semibold">Level Hak Akses</th>
+                        <th class="py-3.5 px-4 font-semibold text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($petugas as $index => $p)
+                        <tr class="hover:bg-slate-50/60 transition">
+                            <td class="py-3.5 px-4 text-slate-500 text-xs">{{ $petugas->firstItem() + $index }}</td>
+                            <td class="py-3.5 px-4 font-bold text-slate-800">{{ $p->nama_petugas }}</td>
+                            <td class="py-3.5 px-4 text-slate-600 font-mono text-xs">@ {{ $p->username }}</td>
+                            <td class="py-3.5 px-4">
+                                @if($p->level === 'admin')
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                        <i class="fa-solid fa-shield-halved mr-1 text-[10px]"></i> Administrator
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        <i class="fa-solid fa-user-check mr-1 text-[10px]"></i> Petugas
+                                    </span>
+                                @endif
+                            </td>
+                            <td class="py-3.5 px-4 text-right space-x-2">
+                                <button onclick="editPetugas({{ $p->id_petugas }}, '{{ $p->nama_petugas }}', '{{ $p->username }}', '{{ $p->level }}')"
+                                        class="p-2 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 transition text-xs">
+                                    <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
                                 @if($p->id_petugas !== auth('petugas')->id())
-                                    <form action="{{ route('petugas.destroy', $p->id_petugas) }}" method="POST" class="d-inline m-0 p-0"
-                                        onsubmit="return confirm('Hapus akun petugas {{ $p->nama_petugas }}?')">
+                                    <form action="{{ route('petugas.destroy', $p->id_petugas) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus akun petugas ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-pro btn-pro-outline btn-sm py-1 px-2" title="Hapus">
-                                            <i class="bi bi-trash text-danger"></i>
+                                        <button type="submit" class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition text-xs">
+                                            <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </form>
                                 @endif
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="text-center py-5 text-muted">
-                            Belum ada akun pengguna.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-
-    @if($petugas->hasPages())
-        <div class="card-pro-footer bg-white">
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="py-8 text-center text-slate-400">Belum ada data petugas</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <div class="p-4 border-t border-slate-100">
             {{ $petugas->links() }}
         </div>
-    @endif
+    </div>
 </div>
 
 <!-- Modal Tambah Petugas -->
-<div class="modal fade" id="modalTambahPetugas" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content border-0 shadow-sm rounded-2">
-            <form action="{{ route('petugas.store') }}" method="POST">
-                @csrf
-                <div class="modal-header border-bottom py-3">
-                    <h5 class="modal-title fw-bold fs-6">Tambah Akun Petugas Baru</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="mb-3">
-                        <label class="form-label-pro">Nama Lengkap Petugas</label>
-                        <input type="text" name="nama_petugas" class="form-control form-control-pro" placeholder="Nama lengkap petugas kasir" maxlength="35" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-pro">Username Akun</label>
-                        <input type="text" name="username" class="form-control form-control-pro" placeholder="Username untuk login" maxlength="25" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-pro">Kata Sandi</label>
-                        <input type="password" name="password" class="form-control form-control-pro" placeholder="Minimal 4 karakter" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-pro">Level Hak Akses</label>
-                        <select name="level" class="form-select form-select-pro" required>
-                            <option value="petugas">Petugas (Staf Kasir TU)</option>
-                            <option value="admin">Administrator (Akses Penuh)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="modal-footer border-top bg-light py-2">
-                    <button type="button" class="btn btn-pro btn-pro-outline" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-pro btn-pro-primary">Simpan Petugas</button>
-                </div>
-            </form>
+<div id="modalTambah" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-lg text-slate-800">Tambah Petugas Baru</h3>
+            <button onclick="document.getElementById('modalTambah').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
         </div>
+        <form action="{{ route('petugas.store') }}" method="POST" class="space-y-4">
+            @csrf
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Nama Lengkap</label>
+                <input type="text" name="nama_petugas" required placeholder="Nama Lengkap Petugas"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Username</label>
+                <input type="text" name="username" required placeholder="username_petugas"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Password</label>
+                <input type="password" name="password" required placeholder="••••••••"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Level Hak Akses</label>
+                <select name="level" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                    <option value="petugas">Petugas (Hanya Entri & History Transaksi)</option>
+                    <option value="admin">Administrator (Akses Penuh Semua Menu)</option>
+                </select>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button type="button" onclick="document.getElementById('modalTambah').classList.add('hidden')"
+                        class="px-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-600 font-medium hover:bg-slate-50">Batal</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow">Simpan</button>
+            </div>
+        </form>
     </div>
 </div>
 
 <!-- Modal Edit Petugas -->
-<div class="modal fade" id="modalEditPetugas" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content border-0 shadow-sm rounded-2">
-            <form id="formEditPetugas" action="" method="POST">
-                @csrf
-                @method('PUT')
-                <div class="modal-header border-bottom py-3">
-                    <h5 class="modal-title fw-bold fs-6">Edit Data Petugas</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="mb-3">
-                        <label class="form-label-pro">Nama Lengkap Petugas</label>
-                        <input type="text" name="nama_petugas" id="edit_nama_petugas" class="form-control form-control-pro" maxlength="35" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-pro">Username Akun</label>
-                        <input type="text" name="username" id="edit_username" class="form-control form-control-pro" maxlength="25" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-pro">Reset Kata Sandi (Opsional)</label>
-                        <input type="password" name="password" class="form-control form-control-pro" placeholder="Biarkan kosong jika tidak diubah">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-pro">Level Hak Akses</label>
-                        <select name="level" id="edit_level" class="form-select form-select-pro" required>
-                            <option value="petugas">Petugas (Staf Kasir TU)</option>
-                            <option value="admin">Administrator (Akses Penuh)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="modal-footer border-top bg-light py-2">
-                    <button type="button" class="btn btn-pro btn-pro-outline" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-pro btn-pro-primary">Perbarui Petugas</button>
-                </div>
-            </form>
+<div id="modalEdit" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-lg text-slate-800">Edit Data Petugas</h3>
+            <button onclick="document.getElementById('modalEdit').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
         </div>
+        <form id="formEditPetugas" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Nama Lengkap</label>
+                <input type="text" name="nama_petugas" id="editNamaPetugas" required
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Username</label>
+                <input type="text" name="username" id="editUsername" required
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Password Baru (Opsional)</label>
+                <input type="password" name="password" placeholder="Kosongkan jika tidak ingin diubah"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Level Hak Akses</label>
+                <select name="level" id="editLevel" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                    <option value="petugas">Petugas (Hanya Entri & History Transaksi)</option>
+                    <option value="admin">Administrator (Akses Penuh Semua Menu)</option>
+                </select>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button type="button" onclick="document.getElementById('modalEdit').classList.add('hidden')"
+                        class="px-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-600 font-medium hover:bg-slate-50">Batal</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow">Perbarui</button>
+            </div>
+        </form>
     </div>
 </div>
 
-@endsection
-
-@section('scripts')
 <script>
-    document.getElementById('modalEditPetugas').addEventListener('show.bs.modal', function (event) {
-        const btn = event.relatedTarget;
-        const id = btn.getAttribute('data-id');
+    function editPetugas(id, nama, username, level) {
         document.getElementById('formEditPetugas').action = '/petugas/' + id;
-        document.getElementById('edit_nama_petugas').value = btn.getAttribute('data-nama');
-        document.getElementById('edit_username').value = btn.getAttribute('data-username');
-        document.getElementById('edit_level').value = btn.getAttribute('data-level');
-    });
+        document.getElementById('editNamaPetugas').value = nama;
+        document.getElementById('editUsername').value = username;
+        document.getElementById('editLevel').value = level;
+        document.getElementById('modalEdit').classList.remove('hidden');
+    }
 </script>
 @endsection
