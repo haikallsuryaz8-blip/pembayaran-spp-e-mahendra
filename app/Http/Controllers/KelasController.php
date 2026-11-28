@@ -9,7 +9,7 @@ class KelasController extends Controller
 {
     public function index()
     {
-        $kelas = Kelas::latest()->paginate(10);
+        $kelas = Kelas::orderBy('nama_kelas', 'asc')->paginate(10);
         return view('admin.kelas.index', compact('kelas'));
     }
 

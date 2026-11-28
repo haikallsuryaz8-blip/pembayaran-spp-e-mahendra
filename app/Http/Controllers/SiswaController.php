@@ -10,11 +10,26 @@ use Illuminate\Support\Facades\Hash;
 
 class SiswaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $siswa = Siswa::with(['kelas', 'spp'])->latest()->paginate(10);
-        $kelas = Kelas::all();
-        $spp = Spp::orderBy('tahun', 'desc')->get();
+        $query = Siswa::with(['kelas', 'spp'])->orderBy('nama', 'asc');
+
+        if ($request->filled('q')) {
+            $q = $request->q;
+            $query->where(function($sub) use ($q) {
+                $sub->where('nama', 'ilike', "%{$q}%")
+                    ->orWhere('nisn', 'ilike', "%{$q}%")
+                    ->orWhere('nis', 'ilike', "%{$q}%");
+            });
+        }
+
+        if ($request->filled('id_kelas')) {
+            $query->where('id_kelas', $request->id_kelas);
+        }
+
+        $siswa = $query->paginate(15)->withQueryString();
+        $kelas = Kelas::orderBy('nama_kelas', 'asc')->get();
+        $spp = Spp::orderBy('tahun', 'asc')->get();
 
         return view('admin.siswa.index', compact('siswa', 'kelas', 'spp'));
     }

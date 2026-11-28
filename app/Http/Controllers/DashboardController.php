@@ -52,6 +52,14 @@ class DashboardController extends Controller
             $trenBulananData[] = (int) $totalBln;
         }
 
+        // Breakdown Metode Pembayaran (Tunai, QRIS, BCA, Mandiri)
+        $metodeStats = [
+            'Tunai'   => Pembayaran::where('metode_pembayaran', 'Tunai')->orWhereNull('metode_pembayaran')->count(),
+            'QRIS'    => Pembayaran::where('metode_pembayaran', 'QRIS')->count(),
+            'BCA'     => Pembayaran::where('metode_pembayaran', 'like', '%BCA%')->count(),
+            'Mandiri' => Pembayaran::where('metode_pembayaran', 'like', '%Mandiri%')->count(),
+        ];
+
         return view('dashboard.index', compact(
             'totalSiswa',
             'totalKelas',
@@ -62,6 +70,7 @@ class DashboardController extends Controller
             'persentasePartisipasi',
             'transaksiTerbaru',
             'jurusanStats',
+            'metodeStats',
             'namaBulan',
             'trenBulananData'
         ));

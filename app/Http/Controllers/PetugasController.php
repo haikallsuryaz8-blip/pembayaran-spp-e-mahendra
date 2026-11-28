@@ -10,7 +10,7 @@ class PetugasController extends Controller
 {
     public function index()
     {
-        $petugas = Petugas::latest()->paginate(10);
+        $petugas = Petugas::orderBy('nama_petugas', 'asc')->paginate(10);
         return view('admin.petugas.index', compact('petugas'));
     }
 

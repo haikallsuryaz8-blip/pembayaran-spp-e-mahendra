@@ -1,0 +1,595 @@
+{
+    "kelas": [
+        {
+            "id_kelas": 1,
+            "nama_kelas": "XII RPL 1",
+            "kompetensi_keahlian": "Rekayasa Perangkat Lunak",
+            "created_at": "2026-11-13T15:11:30.000000Z",
+            "updated_at": "2026-11-13T15:11:30.000000Z"
+        },
+        {
+            "id_kelas": 2,
+            "nama_kelas": "XII RPL 2",
+            "kompetensi_keahlian": "Rekayasa Perangkat Lunak",
+            "created_at": "2026-11-13T15:11:30.000000Z",
+            "updated_at": "2026-11-13T15:11:30.000000Z"
+        },
+        {
+            "id_kelas": 3,
+            "nama_kelas": "XII TKJ 1",
+            "kompetensi_keahlian": "Teknik Komputer Jaringan",
+            "created_at": "2026-11-13T15:11:30.000000Z",
+            "updated_at": "2026-11-13T15:11:30.000000Z"
+        },
+        {
+            "id_kelas": 4,
+            "nama_kelas": "X RPL",
+            "kompetensi_keahlian": "Rekayasa Perangkat Lunak",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 5,
+            "nama_kelas": "XI RPL",
+            "kompetensi_keahlian": "Rekayasa Perangkat Lunak",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 6,
+            "nama_kelas": "XII RPL",
+            "kompetensi_keahlian": "Rekayasa Perangkat Lunak",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 7,
+            "nama_kelas": "X BR",
+            "kompetensi_keahlian": "Bisnis Retail",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 8,
+            "nama_kelas": "XI BR",
+            "kompetensi_keahlian": "Bisnis Retail",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 9,
+            "nama_kelas": "XII BR",
+            "kompetensi_keahlian": "Bisnis Retail",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 10,
+            "nama_kelas": "X MP",
+            "kompetensi_keahlian": "Manajemen Perkantoran",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 11,
+            "nama_kelas": "XI MP",
+            "kompetensi_keahlian": "Manajemen Perkantoran",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 12,
+            "nama_kelas": "XII MP",
+            "kompetensi_keahlian": "Manajemen Perkantoran",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 13,
+            "nama_kelas": "X AK",
+            "kompetensi_keahlian": "Akuntansi",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 14,
+            "nama_kelas": "XI AK",
+            "kompetensi_keahlian": "Akuntansi",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        },
+        {
+            "id_kelas": 15,
+            "nama_kelas": "XII AK",
+            "kompetensi_keahlian": "Akuntansi",
+            "created_at": "2026-11-13T16:48:40.000000Z",
+            "updated_at": "2026-11-13T16:48:40.000000Z"
+        }
+    ],
+    "spp": [
+        {
+            "id_spp": 1,
+            "tahun": 2026,
+            "nominal": 600000,
+            "created_at": "2026-11-25T16:30:41.000000Z",
+            "updated_at": "2026-11-25T16:30:41.000000Z"
+        },
+        {
+            "id_spp": 2,
+            "tahun": 2026,
+            "nominal": 500000,
+            "created_at": "2026-11-25T16:30:41.000000Z",
+            "updated_at": "2026-11-25T16:30:41.000000Z"
+        },
+        {
+            "id_spp": 3,
+            "tahun": 2026,
+            "nominal": 450000,
+            "created_at": "2026-11-25T16:30:41.000000Z",
+            "updated_at": "2026-11-25T16:30:41.000000Z"
+        },
+        {
+            "id_spp": 4,
+            "tahun": 2026,
+            "nominal": 420000,
+            "created_at": "2026-11-25T16:30:41.000000Z",
+            "updated_at": "2026-11-25T16:30:41.000000Z"
+        }
+    ],
+    "petugas": [
+        {
+            "id_petugas": 1,
+            "username": "admin",
+            "password": "$2y$12$LA8c8EAcs9.hVZJ.SOiMieQDvEkQen7uozvLDxaeUtAkJfCqQY6X6",
+            "nama_petugas": "Haikal Administrator",
+            "level": "admin",
+            "created_at": "2026-11-13T15:11:30.000000Z",
+            "updated_at": "2026-11-25T16:30:42.000000Z"
+        },
+        {
+            "id_petugas": 2,
+            "username": "petugas",
+            "password": "$2y$12$NEtRtd3azpBXVZS5weqO5eqhPX9N1YnsWrD54s3vNjee.N1\/FFyf2",
+            "nama_petugas": "Staff TU Kasir",
+            "level": "petugas",
+            "created_at": "2026-11-13T15:11:30.000000Z",
+            "updated_at": "2026-11-25T16:30:42.000000Z"
+        }
+    ],
+    "siswa": [
+        {
+            "nisn": "0091337419",
+            "nis": "12453",
+            "nama": "BA'ADILLAH FIRDAUS",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081215960482",
+            "id_spp": 1,
+            "password": "$2y$12$I7P2TitEfHKpx5yOUjk8m.q.X.Lj.CLf78PZnwB7GWbRPIrOWwLim",
+            "created_at": "2026-11-25T16:30:45.000000Z",
+            "updated_at": "2026-11-25T16:30:45.000000Z"
+        },
+        {
+            "nisn": "0091454810",
+            "nis": "12471",
+            "nama": "MUHAMMAD FAIZ MUSYAFFA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081249234566",
+            "id_spp": 1,
+            "password": "$2y$12$YcLAnew\/z1bGry4KRgnuXeO1NOmVFJIvSFi41dM4Hj52NxcatomAa",
+            "created_at": "2026-11-25T16:30:51.000000Z",
+            "updated_at": "2026-11-25T16:30:51.000000Z"
+        },
+        {
+            "nisn": "0092341475",
+            "nis": "12468",
+            "nama": "MUHAMAD FASNI MUBAROK",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081294640169",
+            "id_spp": 1,
+            "password": "$2y$12$4z.kORhjfg2wGb0JY0R1gOBMfnv.GOqhiZDAXuWrUP4MByJSIRJMC",
+            "created_at": "2026-11-25T16:30:50.000000Z",
+            "updated_at": "2026-11-25T16:30:50.000000Z"
+        },
+        {
+            "nisn": "0092536479",
+            "nis": "12475",
+            "nama": "RAFFA AL QORNI",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081293679410",
+            "id_spp": 1,
+            "password": "$2y$12$JmZT.LJq3FnMqn7H4e.oTOnWL3\/OLBjdOBF3x93sy\/tR8iPus2iye",
+            "created_at": "2026-11-25T16:30:52.000000Z",
+            "updated_at": "2026-11-25T16:30:52.000000Z"
+        },
+        {
+            "nisn": "0092754402",
+            "nis": "12464",
+            "nama": "KURNIA VIRGIAWAN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081256496346",
+            "id_spp": 1,
+            "password": "$2y$12$w0wjKX2F83VcGlEitVJVau2Ys65mjJCzD\/cO7YkyT6w4\/f7X0m30K",
+            "created_at": "2026-11-25T16:30:48.000000Z",
+            "updated_at": "2026-11-25T16:30:48.000000Z"
+        },
+        {
+            "nisn": "0093291211",
+            "nis": "12446",
+            "nama": "ADHAM SANJAYA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081275889883",
+            "id_spp": 1,
+            "password": "$2y$12$J9cul8PZSABo3ziuoWiRkO9hZUJ4hfYg.reHZHMlgiHsG4e4jLEY2",
+            "created_at": "2026-11-25T16:30:43.000000Z",
+            "updated_at": "2026-11-25T16:30:43.000000Z"
+        },
+        {
+            "nisn": "0093960233",
+            "nis": "12474",
+            "nama": "RABEE'AH KAMAL FASAH",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081217639067",
+            "id_spp": 1,
+            "password": "$2y$12$el4mj6Jp2tOSX3CdKqlWZeGBcEJ4J4A6g8wESjtcuD.Jat5jzBc\/i",
+            "created_at": "2026-11-25T16:30:52.000000Z",
+            "updated_at": "2026-11-25T16:30:52.000000Z"
+        },
+        {
+            "nisn": "0094166254",
+            "nis": "12478",
+            "nama": "REVALDO NAFA OKTAVIAN ROSA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081285823733",
+            "id_spp": 1,
+            "password": "$2y$12$yyQL7vAMl9RNsrvxr1U7Le9W7jdV37BfEegK4CIkfhngXYxbjxTxm",
+            "created_at": "2026-11-25T16:30:53.000000Z",
+            "updated_at": "2026-11-25T16:30:53.000000Z"
+        },
+        {
+            "nisn": "0094888090",
+            "nis": "12466",
+            "nama": "MOHAMAD ANDI LOLO",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081280874790",
+            "id_spp": 1,
+            "password": "$2y$12$MTo39pNVRCrcS6uIzt5OI.BlJGdx0l9RJt44QYl3eJ9pPVsgkWCri",
+            "created_at": "2026-11-25T16:30:49.000000Z",
+            "updated_at": "2026-11-25T16:30:49.000000Z"
+        },
+        {
+            "nisn": "0094908093",
+            "nis": "12451",
+            "nama": "ANANTA ANBIYA DWIPRAMA WIJAYA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081273835851",
+            "id_spp": 1,
+            "password": "$2y$12$mp4G0ChTX0qExX9p3RHFJeeItdUV\/fexeLP.MYateMG3XgVjVIfla",
+            "created_at": "2026-11-25T16:30:44.000000Z",
+            "updated_at": "2026-11-25T16:30:44.000000Z"
+        },
+        {
+            "nisn": "0095279268",
+            "nis": "12469",
+            "nama": "MUHAMMAD ALDIAR RAMADHAN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081261304980",
+            "id_spp": 1,
+            "password": "$2y$12$l4fFwFxZ3lY5K7ei8UzTh.mC.y6or2t5eLTF3YDmLvfEGEsdglvQO",
+            "created_at": "2026-11-25T16:30:50.000000Z",
+            "updated_at": "2026-11-25T16:30:50.000000Z"
+        },
+        {
+            "nisn": "0095498939",
+            "nis": "12456",
+            "nama": "FADIL ADITYA DERMAWAN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081235675782",
+            "id_spp": 1,
+            "password": "$2y$12$ZbRDrt3VHy8M3vdDsWf3Mexxut.OF5jqU55z1tk0mVkq1swunUiaa",
+            "created_at": "2026-11-25T16:30:46.000000Z",
+            "updated_at": "2026-11-25T16:30:46.000000Z"
+        },
+        {
+            "nisn": "0096571263",
+            "nis": "12450",
+            "nama": "ALHIKAM FATHUL MUBIN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081254103703",
+            "id_spp": 1,
+            "password": "$2y$12$k8nr7UznRQEHaHTB1jL5.e\/cdCQSWKXQXGZAi40BnZ1AAZj16Q4eG",
+            "created_at": "2026-11-25T16:30:44.000000Z",
+            "updated_at": "2026-11-25T16:30:44.000000Z"
+        },
+        {
+            "nisn": "0097072887",
+            "nis": "12447",
+            "nama": "AIRA MOUDI IBRAHIM",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081243192929",
+            "id_spp": 1,
+            "password": "$2y$12$LZKdEaLweb9gMit7Jd84Peh5vAYai9z1I\/lxQA4VHBvFSRj6JRp5S",
+            "created_at": "2026-11-25T16:30:43.000000Z",
+            "updated_at": "2026-11-25T16:30:43.000000Z"
+        },
+        {
+            "nisn": "0097193178",
+            "nis": "12470",
+            "nama": "MUHAMMAD DENNIS RADITYA FIROZ",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081298082558",
+            "id_spp": 1,
+            "password": "$2y$12$rPtkfGrVMR5nUgMJ\/vJRouCjNP8.dAW58msEYMg6IyGa52Ynq1Ury",
+            "created_at": "2026-11-25T16:30:50.000000Z",
+            "updated_at": "2026-11-25T16:30:50.000000Z"
+        },
+        {
+            "nisn": "0097443599",
+            "nis": "12459",
+            "nama": "HABIB SUFYAN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081281961772",
+            "id_spp": 1,
+            "password": "$2y$12$bsnawg40Oqdm2Xu8FbadS.1K9uODv46SkXcuCm0oJJmWQCVmDwlHu",
+            "created_at": "2026-11-25T16:30:46.000000Z",
+            "updated_at": "2026-11-25T16:30:46.000000Z"
+        },
+        {
+            "nisn": "0097701450",
+            "nis": "12455",
+            "nama": "ELBA FABIAN HAFIZ",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081219722747",
+            "id_spp": 1,
+            "password": "$2y$12$Wp3hm1jC49Dt3CtAsGEMlOkhlRvY6HA3cf0vyVrP\/QRpuw\/AJjFsW",
+            "created_at": "2026-11-25T16:30:45.000000Z",
+            "updated_at": "2026-11-25T16:30:45.000000Z"
+        },
+        {
+            "nisn": "0098276927",
+            "nis": "12704",
+            "nama": "RIZQI AULIA RAHMAN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081210445630",
+            "id_spp": 1,
+            "password": "$2y$12$Tx8WdrgK\/0ymjHnYMBX8eeQswMCToZdO.XWvGdhQjg\/8EL\/fASETa",
+            "created_at": "2026-11-25T16:30:54.000000Z",
+            "updated_at": "2026-11-25T16:30:54.000000Z"
+        },
+        {
+            "nisn": "0098824043",
+            "nis": "12461",
+            "nama": "JASIR FAHLERY",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081235797325",
+            "id_spp": 1,
+            "password": "$2y$12$P07jJTh8ll0OudAtcKrfEOhZbGTiUGEC59lGf2NES.RLcKUfVNYy2",
+            "created_at": "2026-11-25T16:30:47.000000Z",
+            "updated_at": "2026-11-25T16:30:47.000000Z"
+        },
+        {
+            "nisn": "0102428833",
+            "nis": "12462",
+            "nama": "JULIANTO DHARMAWAN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081256882979",
+            "id_spp": 1,
+            "password": "$2y$12$yoy82WOBMEwOXTN4tczVQuvsgkPaCqUoSM4EGJvv9\/DN6RCwaWC1K",
+            "created_at": "2026-11-25T16:30:48.000000Z",
+            "updated_at": "2026-11-25T16:30:48.000000Z"
+        },
+        {
+            "nisn": "0102669894",
+            "nis": "12448",
+            "nama": "AJI IRAWAN",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081220761926",
+            "id_spp": 1,
+            "password": "$2y$12$6K27fS8P2IjULadY\/JC4weK6sw7mjmDMoYLOXHfpvGmG8IcuNEDfq",
+            "created_at": "2026-11-25T16:30:43.000000Z",
+            "updated_at": "2026-11-25T16:30:43.000000Z"
+        },
+        {
+            "nisn": "0102788917",
+            "nis": "12481",
+            "nama": "ZAMIR QOBUS TABARAK PRABOWO",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081249260172",
+            "id_spp": 1,
+            "password": "$2y$12$GbstkEA\/BsfiErh379Mcnel4TPxE\/hdjfb5ZSuPIg\/vO\/t4Xtgc1a",
+            "created_at": "2026-11-25T16:30:54.000000Z",
+            "updated_at": "2026-11-25T16:30:54.000000Z"
+        },
+        {
+            "nisn": "0103115558",
+            "nis": "12458",
+            "nama": "FAREL AHMAD RIZKI",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081231132899",
+            "id_spp": 1,
+            "password": "$2y$12$2eXCSLxD9wCRcj0PbGHF8et4CVslri4SyFb.ArTHdqW61AnOR0ew.",
+            "created_at": "2026-11-25T16:30:46.000000Z",
+            "updated_at": "2026-11-25T16:30:46.000000Z"
+        },
+        {
+            "nisn": "0104618469",
+            "nis": "12477",
+            "nama": "RANIA SASKIA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081264161402",
+            "id_spp": 1,
+            "password": "$2y$12$PxpGEvPgnA7PhnyEhHwaCO6PETd3G.08zlThKmoZ8UNf0Ai3.lWQS",
+            "created_at": "2026-11-25T16:30:53.000000Z",
+            "updated_at": "2026-11-25T16:30:53.000000Z"
+        },
+        {
+            "nisn": "0104649021",
+            "nis": "12454",
+            "nama": "BREYKA RODOI MIKHAEL PARDEDE",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081253053223",
+            "id_spp": 1,
+            "password": "$2y$12$YnSk1xWxRwTOkEREy9PAcuS\/Z4bEZGblnfB4rMS.goUba4p0kE1Am",
+            "created_at": "2026-11-25T16:30:45.000000Z",
+            "updated_at": "2026-11-25T16:30:45.000000Z"
+        },
+        {
+            "nisn": "0106641139",
+            "nis": "12480",
+            "nama": "ZAHRATUL CHAIRUNNISA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081292225511",
+            "id_spp": 1,
+            "password": "$2y$12$APCWPrmXNeJwgw97KNG7nOMslhFXR5tkxVRaGGV57xDmmt0nlTmD2",
+            "created_at": "2026-11-25T16:30:54.000000Z",
+            "updated_at": "2026-11-25T16:30:54.000000Z"
+        },
+        {
+            "nisn": "0107234784",
+            "nis": "12465",
+            "nama": "MEISYIAH PUTRI AULIYAH",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081275201231",
+            "id_spp": 1,
+            "password": "$2y$12$uM\/.khtS7OOZUyUZD59U2OuxPvKcOZofhU1jYBK.t9jxC1BD6y5Jy",
+            "created_at": "2026-11-25T16:30:49.000000Z",
+            "updated_at": "2026-11-25T16:30:49.000000Z"
+        },
+        {
+            "nisn": "0108366016",
+            "nis": "12463",
+            "nama": "KIREINA AVICENNA AZMI RAHMADANI",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081297048900",
+            "id_spp": 1,
+            "password": "$2y$12$Hlf43hhynXyWZUzNimi1xeEMOuKmbGi1EnWU7MQ47oJSSB73zfp2O",
+            "created_at": "2026-11-25T16:30:48.000000Z",
+            "updated_at": "2026-11-25T16:30:48.000000Z"
+        },
+        {
+            "nisn": "0108440392",
+            "nis": "12473",
+            "nama": "NAURA FATIMAH AZZAHRA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081212030537",
+            "id_spp": 1,
+            "password": "$2y$12$opUTP5sxwdCjz1wffJ6MeunODGPM8lpc\/NvPYXm9zA8I6tlytRCWm",
+            "created_at": "2026-11-25T16:30:51.000000Z",
+            "updated_at": "2026-11-25T16:30:51.000000Z"
+        },
+        {
+            "nisn": "0108879256",
+            "nis": "12460",
+            "nama": "HAIKAL SURYADARMANSYAH",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081235861932",
+            "id_spp": 1,
+            "password": "$2y$12$0sJmVJOlYIfZFJsvjXrI.OvJGXDFF34SeKjWHhwZdzprNTN2mp07K",
+            "created_at": "2026-11-25T16:30:47.000000Z",
+            "updated_at": "2026-11-25T16:30:47.000000Z"
+        },
+        {
+            "nisn": "0109968109",
+            "nis": "12452",
+            "nama": "AZZALEA DWINA SYATIFA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081246036980",
+            "id_spp": 1,
+            "password": "$2y$12$o0mNDdqCmYhdEMkpVuOq4uRZlKTpVULdifpEjqiRrhOzF6hjBPxl2",
+            "created_at": "2026-11-25T16:30:44.000000Z",
+            "updated_at": "2026-11-25T16:30:44.000000Z"
+        },
+        {
+            "nisn": "3096461687",
+            "nis": "12472",
+            "nama": "MUHAMMAD ZULFIKAR ARYA PRATAMA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081278445343",
+            "id_spp": 1,
+            "password": "$2y$12$oM02rx0krH1OiwMZpG1H1.QGQ47SyYVnPhMa4oMZ\/QaU\/v0MsJrEW",
+            "created_at": "2026-11-25T16:30:51.000000Z",
+            "updated_at": "2026-11-25T16:30:51.000000Z"
+        },
+        {
+            "nisn": "3104643603",
+            "nis": "12467",
+            "nama": "MUHAMAD ALVINO EKA PUTRA ISKANDAR",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081239184991",
+            "id_spp": 1,
+            "password": "$2y$12$3yZkNjqRNYVCOpaPGqMVKu4cFG3MapiALOg\/bhn2u5sAwJ6wFKI6u",
+            "created_at": "2026-11-25T16:30:49.000000Z",
+            "updated_at": "2026-11-25T16:30:49.000000Z"
+        },
+        {
+            "nisn": "3108646214",
+            "nis": "12476",
+            "nama": "RAIHAN FARIS SAPUTRA",
+            "id_kelas": 6,
+            "alamat": "Jakarta Pusat",
+            "no_telp": "081298623457",
+            "id_spp": 1,
+            "password": "$2y$12$23CzOzArZj4QV4x9avLAUOc.7vWyvNVWn4o125v77RuLXTnxIbudS",
+            "created_at": "2026-11-25T16:30:53.000000Z",
+            "updated_at": "2026-11-25T16:30:53.000000Z"
+        }
+    ],
+    "pembayaran": [
+        {
+            "id_pembayaran": 1,
+            "id_petugas": 1,
+            "nisn": "0108879256",
+            "tgl_bayar": "2026-01-10",
+            "bulan_dibayar": "Januari",
+            "tahun_dibayar": "2026",
+            "id_spp": 1,
+            "jumlah_bayar": 600000,
+            "created_at": "2026-11-25T16:30:54.000000Z",
+            "updated_at": "2026-11-25T16:30:54.000000Z"
+        },
+        {
+            "id_pembayaran": 2,
+            "id_petugas": 2,
+            "nisn": "0108879256",
+            "tgl_bayar": "2026-02-09",
+            "bulan_dibayar": "Februari",
+            "tahun_dibayar": "2026",
+            "id_spp": 1,
+            "jumlah_bayar": 600000,
+            "created_at": "2026-11-25T16:30:54.000000Z",
+            "updated_at": "2026-11-25T16:30:54.000000Z"
+        }
+    ]
+}

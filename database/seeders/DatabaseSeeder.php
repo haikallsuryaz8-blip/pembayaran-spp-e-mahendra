@@ -15,11 +15,20 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Bersihkan Data Lama
-        \Illuminate\Support\Facades\DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        Pembayaran::truncate();
-        Siswa::truncate();
-        Spp::truncate();
-        \Illuminate\Support\Facades\DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        $driver = \Illuminate\Support\Facades\DB::getDriverName();
+        if ($driver === 'mysql') {
+            \Illuminate\Support\Facades\DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+            Pembayaran::truncate();
+            Siswa::truncate();
+            Spp::truncate();
+            \Illuminate\Support\Facades\DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        } elseif ($driver === 'pgsql') {
+            \Illuminate\Support\Facades\DB::statement('TRUNCATE TABLE pembayaran, siswa, spp CASCADE;');
+        } else {
+            Pembayaran::query()->delete();
+            Siswa::query()->delete();
+            Spp::query()->delete();
+        }
 
         // 2. Buat Tarif SPP Tahun 2026 Semua di Atas 400k (RPL Kasta Sultan 600k!)
         $sppRpl = Spp::create(['tahun' => 2026, 'nominal' => 600000]); // RPL: Rp 600.000
@@ -60,143 +69,56 @@ class DatabaseSeeder extends Seeder
             'level' => 'petugas',
         ]);
 
-        // 5. Data Siswa
-        // A. RPL (Teman sekelas Haikal -> SPP Rp 600.000)
-        $siswaRplX = [
-            ['nis' => '13101', 'nisn' => '0112450001', 'nama' => 'ADHAM SANJAYA'],
-            ['nis' => '13102', 'nisn' => '0112450002', 'nama' => 'AIRA MOUDI IBRAHIM'],
-            ['nis' => '13103', 'nisn' => '0112450003', 'nama' => 'AJI IRAWAN'],
-            ['nis' => '13104', 'nisn' => '0112450004', 'nama' => 'ALHIKAM FATHUL MUBIN'],
-            ['nis' => '13105', 'nisn' => '0112450005', 'nama' => 'ANANTA ANBIYA DWIPRAMA'],
-        ];
-
-        $siswaRplXI = [
-            ['nis' => '12701', 'nisn' => '0105670001', 'nama' => 'FADIL ADITYA DERMAWAN'],
-            ['nis' => '12702', 'nisn' => '0105670002', 'nama' => 'FAREL AHMAD RIZKI'],
-            ['nis' => '12703', 'nisn' => '0105670003', 'nama' => 'HABIB SUFYAN'],
-            ['nis' => '12704', 'nisn' => '0105670004', 'nama' => 'JASIR FAHLERY'],
-            ['nis' => '12705', 'nisn' => '0105670005', 'nama' => 'JULIANTO DHARMAWAN'],
-        ];
-
+        // 5. Data Siswa 34 Anak Resmi Kelas XII RPL (T.A. 2026/2027)
         $siswaRplXII = [
-            ['nis' => '12460', 'nisn' => '0108879256', 'nama' => 'HAIKAL SURYADARMANSYAH'], // Akun Utama
+            ['nis' => '12446', 'nisn' => '0093291211', 'nama' => 'ADHAM SANJAYA'],
+            ['nis' => '12447', 'nisn' => '0097072887', 'nama' => 'AIRA MOUDI IBRAHIM'],
+            ['nis' => '12448', 'nisn' => '0102669894', 'nama' => 'AJI IRAWAN'],
+            ['nis' => '12450', 'nisn' => '0096571263', 'nama' => 'ALHIKAM FATHUL MUBIN'],
+            ['nis' => '12451', 'nisn' => '0094908093', 'nama' => 'ANANTA ANBIYA DWIPRAMA WIJAYA'],
             ['nis' => '12452', 'nisn' => '0109968109', 'nama' => 'AZZALEA DWINA SYATIFA'],
-            ['nis' => '12454', 'nisn' => '0104649021', 'nama' => 'BREYKA RODOI MIKHAEL'],
+            ['nis' => '12453', 'nisn' => '0091337419', 'nama' => "BA'ADILLAH FIRDAUS"],
+            ['nis' => '12454', 'nisn' => '0104649021', 'nama' => 'BREYKA RODOI MIKHAEL PARDEDE'],
+            ['nis' => '12455', 'nisn' => '0097701450', 'nama' => 'ELBA FABIAN HAFIZ'],
+            ['nis' => '12456', 'nisn' => '0095498939', 'nama' => 'FADIL ADITYA DERMAWAN'],
+            ['nis' => '12458', 'nisn' => '0103115558', 'nama' => 'FAREL AHMAD RIZKI'],
+            ['nis' => '12459', 'nisn' => '0097443599', 'nama' => 'HABIB SUFYAN'],
+            ['nis' => '12460', 'nisn' => '0108879256', 'nama' => 'HAIKAL SURYADARMANSYAH'], // Akun Utama
+            ['nis' => '12461', 'nisn' => '0098824043', 'nama' => 'JASIR FAHLERY'],
+            ['nis' => '12462', 'nisn' => '0102428833', 'nama' => 'JULIANTO DHARMAWAN'],
+            ['nis' => '12463', 'nisn' => '0108366016', 'nama' => 'KIREINA AVICENNA AZMI RAHMADANI'],
+            ['nis' => '12464', 'nisn' => '0092754402', 'nama' => 'KURNIA VIRGIAWAN'],
+            ['nis' => '12465', 'nisn' => '0107234784', 'nama' => 'MEISYIAH PUTRI AULIYAH'],
+            ['nis' => '12466', 'nisn' => '0094888090', 'nama' => 'MOHAMAD ANDI LOLO'],
+            ['nis' => '12467', 'nisn' => '3104643603', 'nama' => 'MUHAMAD ALVINO EKA PUTRA ISKANDAR'],
+            ['nis' => '12468', 'nisn' => '0092341475', 'nama' => 'MUHAMAD FASNI MUBAROK'],
+            ['nis' => '12469', 'nisn' => '0095279268', 'nama' => 'MUHAMMAD ALDIAR RAMADHAN'],
+            ['nis' => '12470', 'nisn' => '0097193178', 'nama' => 'MUHAMMAD DENNIS RADITYA FIROZ'],
+            ['nis' => '12471', 'nisn' => '0091454810', 'nama' => 'MUHAMMAD FAIZ MUSYAFFA'],
+            ['nis' => '12472', 'nisn' => '3096461687', 'nama' => 'MUHAMMAD ZULFIKAR ARYA PRATAMA'],
+            ['nis' => '12473', 'nisn' => '0108440392', 'nama' => 'NAURA FATIMAH AZZAHRA'],
+            ['nis' => '12474', 'nisn' => '0093960233', 'nama' => "RABEE'AH KAMAL FASAH"],
+            ['nis' => '12475', 'nisn' => '0092536479', 'nama' => 'RAFFA AL QORNI'],
             ['nis' => '12476', 'nisn' => '3108646214', 'nama' => 'RAIHAN FARIS SAPUTRA'],
-            ['nis' => '12481', 'nisn' => '0102788917', 'nama' => 'ZAMIR QOBUS TABARAK'],
-        ];
-
-        // B. Bisnis Retail (BR -> SPP Rp 420.000)
-        $siswaBrX = [
-            ['nis' => '13201', 'nisn' => '0113010001', 'nama' => 'BAGAS SATRIA PRATAMA'],
-            ['nis' => '13202', 'nisn' => '0113010002', 'nama' => 'CANTIKA DEWI LESTARI'],
-            ['nis' => '13203', 'nisn' => '0113010003', 'nama' => 'DION PURNAMA AJI'],
-            ['nis' => '13204', 'nisn' => '0113010004', 'nama' => 'ELVIRA MAHARANI'],
-            ['nis' => '13205', 'nisn' => '0113010005', 'nama' => 'FARHAN RAMADHAN'],
-        ];
-
-        $siswaBrXI = [
-            ['nis' => '12801', 'nisn' => '0104010001', 'nama' => 'GILANG MAULANA IBRAHIM'],
-            ['nis' => '12802', 'nisn' => '0104010002', 'nama' => 'HANIFAH NUR AINI'],
-            ['nis' => '12803', 'nisn' => '0104010003', 'nama' => 'INDRA KUSUMA WIJAYA'],
-            ['nis' => '12804', 'nisn' => '0104010004', 'nama' => 'JESSICA AMALIA PUTRI'],
-            ['nis' => '12805', 'nisn' => '0104010005', 'nama' => 'KEVIN ARDIANSYAH'],
-        ];
-
-        $siswaBrXII = [
-            ['nis' => '12501', 'nisn' => '0095010001', 'nama' => 'LUTHFI HAKIM SANTOSO'],
-            ['nis' => '12502', 'nisn' => '0095010002', 'nama' => 'MUTIARA KHAIRUNNISA'],
-            ['nis' => '12503', 'nisn' => '0095010003', 'nama' => 'NABIL FACHREZI'],
-            ['nis' => '12504', 'nisn' => '0095010004', 'nama' => 'OLIVIA CLARISSA'],
-            ['nis' => '12505', 'nisn' => '0095010005', 'nama' => 'PANDU SETIAWAN'],
-        ];
-
-        // C. Manajemen Perkantoran (MP -> SPP Rp 450.000)
-        $siswaMpX = [
-            ['nis' => '13301', 'nisn' => '0114010001', 'nama' => 'QISTHI AULIA RAHMAN'],
-            ['nis' => '13302', 'nisn' => '0114010002', 'nama' => 'RATNA SARI DEWI'],
-            ['nis' => '13303', 'nisn' => '0114010003', 'nama' => 'SURYA ADITYA NUGRAHA'],
-            ['nis' => '13304', 'nisn' => '0114010004', 'nama' => 'TIARA NURUL IZZAH'],
-            ['nis' => '13305', 'nisn' => '0114010005', 'nama' => 'UTAMA BUDI PRASETYO'],
-        ];
-
-        $siswaMpXI = [
-            ['nis' => '12901', 'nisn' => '0105010001', 'nama' => 'VALENTINO RADITYA'],
-            ['nis' => '12902', 'nisn' => '0105010002', 'nama' => 'WIDYA PUSPITA ANGGRAENI'],
-            ['nis' => '12903', 'nisn' => '0105010003', 'nama' => 'XAVIER RIZQULLAH'],
-            ['nis' => '12904', 'nisn' => '0105010004', 'nama' => 'YULIANA CITRA LESTARI'],
-            ['nis' => '12905', 'nisn' => '0105010005', 'nama' => 'ZULFA KHOIRUNNISA'],
-        ];
-
-        $siswaMpXII = [
-            ['nis' => '12601', 'nisn' => '0096010001', 'nama' => 'ANGGA DWI KURNIAWAN'],
-            ['nis' => '12602', 'nisn' => '0096010002', 'nama' => 'BELLA ANGGRAINI'],
-            ['nis' => '12603', 'nisn' => '0096010003', 'nama' => 'CHANDRA EKA PUTRA'],
-            ['nis' => '12604', 'nisn' => '0096010004', 'nama' => 'DARA PUSPITA SARI'],
-            ['nis' => '12605', 'nisn' => '0096010005', 'nama' => 'ERIK FEBRIANTO'],
-        ];
-
-        // D. Akuntansi (AK -> SPP Rp 500.000)
-        $siswaAkX = [
-            ['nis' => '13401', 'nisn' => '0115010001', 'nama' => 'FIRA ANGGRAENI'],
-            ['nis' => '13402', 'nisn' => '0115010002', 'nama' => 'GALIH PRAKOSO'],
-            ['nis' => '13403', 'nisn' => '0115010003', 'nama' => 'HANA SYAFIRA'],
-            ['nis' => '13404', 'nisn' => '0115010004', 'nama' => 'ILHAM MAULANA'],
-            ['nis' => '13405', 'nisn' => '0115010005', 'nama' => 'JAUZA NUR AMALIA'],
-        ];
-
-        $siswaAkXI = [
-            ['nis' => '13001', 'nisn' => '0106010001', 'nama' => 'KHARISMA WULANDARI'],
-            ['nis' => '13002', 'nisn' => '0106010002', 'nama' => 'LUKMAN HIDAYAT'],
-            ['nis' => '13003', 'nisn' => '0106010003', 'nama' => 'MAYA ALICIA'],
-            ['nis' => '13004', 'nisn' => '0106010004', 'nama' => 'NAUFAL GHANI'],
-            ['nis' => '13005', 'nisn' => '0106010005', 'nama' => 'OKTAVIA RAMADHANI'],
-        ];
-
-        $siswaAkXII = [
-            ['nis' => '12651', 'nisn' => '0097010001', 'nama' => 'PUTRA ADITYA NUGROHO'],
-            ['nis' => '12652', 'nisn' => '0097010002', 'nama' => 'QONITA AZZAHRA'],
-            ['nis' => '12653', 'nisn' => '0097010003', 'nama' => 'RENDY SAPUTRA'],
-            ['nis' => '12654', 'nisn' => '0097010004', 'nama' => 'SHEILA MARCELLA'],
-            ['nis' => '12655', 'nisn' => '0097010005', 'nama' => 'TAUFIQ HIDAYATULLAH'],
+            ['nis' => '12477', 'nisn' => '0104618469', 'nama' => 'RANIA SASKIA'],
+            ['nis' => '12478', 'nisn' => '0094166254', 'nama' => 'REVALDO NAFA OKTAVIAN ROSA'],
+            ['nis' => '12704', 'nisn' => '0098276927', 'nama' => 'RIZQI AULIA RAHMAN'],
+            ['nis' => '12480', 'nisn' => '0106641139', 'nama' => 'ZAHRATUL CHAIRUNNISA'],
+            ['nis' => '12481', 'nisn' => '0102788917', 'nama' => 'ZAMIR QOBUS TABARAK PRABOWO'],
         ];
 
         // Hubungkan Siswa dengan SPP Jurusannya Masing-Masing
-        $grupSiswa = [
-            // RPL -> Rp 600.000
-            ['data' => $siswaRplX, 'kelas' => $daftarKelas['X RPL'], 'spp' => $sppRpl],
-            ['data' => $siswaRplXI, 'kelas' => $daftarKelas['XI RPL'], 'spp' => $sppRpl],
-            ['data' => $siswaRplXII, 'kelas' => $daftarKelas['XII RPL'], 'spp' => $sppRpl],
-
-            // AK -> Rp 500.000
-            ['data' => $siswaAkX, 'kelas' => $daftarKelas['X AK'], 'spp' => $sppAk],
-            ['data' => $siswaAkXI, 'kelas' => $daftarKelas['XI AK'], 'spp' => $sppAk],
-            ['data' => $siswaAkXII, 'kelas' => $daftarKelas['XII AK'], 'spp' => $sppAk],
-
-            // MP -> Rp 450.000
-            ['data' => $siswaMpX, 'kelas' => $daftarKelas['X MP'], 'spp' => $sppMp],
-            ['data' => $siswaMpXI, 'kelas' => $daftarKelas['XI MP'], 'spp' => $sppMp],
-            ['data' => $siswaMpXII, 'kelas' => $daftarKelas['XII MP'], 'spp' => $sppMp],
-
-            // BR -> Rp 420.000
-            ['data' => $siswaBrX, 'kelas' => $daftarKelas['X BR'], 'spp' => $sppBr],
-            ['data' => $siswaBrXI, 'kelas' => $daftarKelas['XI BR'], 'spp' => $sppBr],
-            ['data' => $siswaBrXII, 'kelas' => $daftarKelas['XII BR'], 'spp' => $sppBr],
-        ];
-
-        foreach ($grupSiswa as $grup) {
-            foreach ($grup['data'] as $s) {
-                Siswa::create([
-                    'nisn' => $s['nisn'],
-                    'nis' => $s['nis'],
-                    'nama' => $s['nama'],
-                    'id_kelas' => $grup['kelas']->id_kelas,
-                    'alamat' => 'Jakarta Pusat',
-                    'no_telp' => '0812' . rand(10000000, 99999999),
-                    'id_spp' => $grup['spp']->id_spp,
-                    'password' => Hash::make($s['nis']),
-                ]);
-            }
+        foreach ($siswaRplXII as $s) {
+            Siswa::create([
+                'nisn' => $s['nisn'],
+                'nis' => $s['nis'],
+                'nama' => $s['nama'],
+                'id_kelas' => $daftarKelas['XII RPL']->id_kelas,
+                'alamat' => 'Jakarta Pusat',
+                'no_telp' => '0812' . rand(10000000, 99999999),
+                'id_spp' => $sppRpl->id_spp,
+                'password' => Hash::make($s['nis']),
+            ]);
         }
 
         // 6. Buatkan Contoh Transaksi Riil Pembayaran Siswa
@@ -219,49 +141,6 @@ class DatabaseSeeder extends Seeder
             'tahun_dibayar' => '2026',
             'id_spp' => $sppRpl->id_spp,
             'jumlah_bayar' => $sppRpl->nominal,
-        ]);
-
-        // AK: Fira Anggraeni (Rp 500.000)
-        Pembayaran::create([
-            'id_petugas' => $petugas->id_petugas,
-            'nisn' => '0115010001',
-            'tgl_bayar' => '2026-01-12',
-            'bulan_dibayar' => 'Januari',
-            'tahun_dibayar' => '2026',
-            'id_spp' => $sppAk->id_spp,
-            'jumlah_bayar' => $sppAk->nominal,
-        ]);
-
-        Pembayaran::create([
-            'id_petugas' => $admin->id_petugas,
-            'nisn' => '0115010001',
-            'tgl_bayar' => '2026-02-11',
-            'bulan_dibayar' => 'Februari',
-            'tahun_dibayar' => '2026',
-            'id_spp' => $sppAk->id_spp,
-            'jumlah_bayar' => $sppAk->nominal,
-        ]);
-
-        // MP: Qisthi Aulia (Rp 450.000)
-        Pembayaran::create([
-            'id_petugas' => $petugas->id_petugas,
-            'nisn' => '0114010001',
-            'tgl_bayar' => '2026-01-14',
-            'bulan_dibayar' => 'Januari',
-            'tahun_dibayar' => '2026',
-            'id_spp' => $sppMp->id_spp,
-            'jumlah_bayar' => $sppMp->nominal,
-        ]);
-
-        // BR: Hanifah Nur (Rp 420.000)
-        Pembayaran::create([
-            'id_petugas' => $admin->id_petugas,
-            'nisn' => '0104010002',
-            'tgl_bayar' => '2026-01-15',
-            'bulan_dibayar' => 'Januari',
-            'tahun_dibayar' => '2026',
-            'id_spp' => $sppBr->id_spp,
-            'jumlah_bayar' => $sppBr->nominal,
         ]);
     }
 }

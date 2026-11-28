@@ -11,6 +11,7 @@ class LaporanController extends Controller
     public function index(Request $request)
     {
         $kelas = Kelas::all();
+        $jurusanList = Kelas::select('kompetensi_keahlian')->distinct()->pluck('kompetensi_keahlian');
 
         $query = Pembayaran::with(['siswa.kelas', 'petugas', 'spp']);
 
@@ -24,10 +25,16 @@ class LaporanController extends Controller
             });
         }
 
+        if ($request->filled('jurusan')) {
+            $query->whereHas('siswa.kelas', function ($q) use ($request) {
+                $q->where('kompetensi_keahlian', $request->jurusan);
+            });
+        }
+
         $pembayaran = $query->orderBy('tgl_bayar', 'desc')->get();
         $totalBayar = $pembayaran->sum('jumlah_bayar');
 
-        return view('admin.laporan.index', compact('pembayaran', 'kelas', 'totalBayar'));
+        return view('admin.laporan.index', compact('pembayaran', 'kelas', 'jurusanList', 'totalBayar'));
     }
 
     public function cetak(Request $request)
@@ -41,6 +48,12 @@ class LaporanController extends Controller
         if ($request->filled('id_kelas')) {
             $query->whereHas('siswa', function ($q) use ($request) {
                 $q->where('id_kelas', $request->id_kelas);
+            });
+        }
+
+        if ($request->filled('jurusan')) {
+            $query->whereHas('siswa.kelas', function ($q) use ($request) {
+                $q->where('kompetensi_keahlian', $request->jurusan);
             });
         }
 
@@ -61,6 +74,12 @@ class LaporanController extends Controller
         if ($request->filled('id_kelas')) {
             $query->whereHas('siswa', function ($q) use ($request) {
                 $q->where('id_kelas', $request->id_kelas);
+            });
+        }
+
+        if ($request->filled('jurusan')) {
+            $query->whereHas('siswa.kelas', function ($q) use ($request) {
+                $q->where('kompetensi_keahlian', $request->jurusan);
             });
         }
 

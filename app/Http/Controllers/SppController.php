@@ -9,7 +9,7 @@ class SppController extends Controller
 {
     public function index()
     {
-        $spp = Spp::orderBy('tahun', 'desc')->paginate(10);
+        $spp = Spp::orderBy('tahun', 'asc')->paginate(10);
         return view('admin.spp.index', compact('spp'));
     }
 

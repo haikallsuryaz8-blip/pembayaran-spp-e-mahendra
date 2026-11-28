@@ -48,6 +48,8 @@ class PembayaranController extends Controller
             'tahun_dibayar' => 'required|digits:4',
             'id_spp' => 'required|exists:spp,id_spp',
             'jumlah_bayar' => 'required|numeric',
+            'metode_pembayaran' => 'nullable|string',
+            'nomor_referensi' => 'nullable|string',
         ]);
 
         // Cek apakah bulan dan tahun tersebut sudah pernah dibayar oleh siswa ini
@@ -60,7 +62,21 @@ class PembayaranController extends Controller
             return back()->with('error', "SPP bulan {$request->bulan_dibayar} {$request->tahun_dibayar} sudah pernah dibayar!");
         }
 
-        Pembayaran::create([
+        $metode = $request->metode_pembayaran ?: 'Tunai';
+        $ref = $request->nomor_referensi;
+        if (!$ref) {
+            if ($metode === 'QRIS') {
+                $ref = 'QRIS-' . strtoupper(substr(md5(time() . rand(100, 999)), 0, 10));
+            } elseif ($metode === 'Transfer BCA') {
+                $ref = 'BCA-8271' . rand(100000, 999999);
+            } elseif ($metode === 'Transfer Mandiri') {
+                $ref = 'MDR-12300' . rand(10000, 99999);
+            } else {
+                $ref = 'CASH-' . date('YmdHis');
+            }
+        }
+
+        $pembayaran = Pembayaran::create([
             'id_petugas' => Auth::guard('petugas')->id(),
             'nisn' => $request->nisn,
             'tgl_bayar' => $request->tgl_bayar,
@@ -68,10 +84,14 @@ class PembayaranController extends Controller
             'tahun_dibayar' => $request->tahun_dibayar,
             'id_spp' => $request->id_spp,
             'jumlah_bayar' => $request->jumlah_bayar,
+            'metode_pembayaran' => $metode,
+            'nomor_referensi' => $ref,
         ]);
 
         return redirect()->route('transaksi.index', ['nisn' => $request->nisn])
-            ->with('success', "Pembayaran SPP bulan {$request->bulan_dibayar} {$request->tahun_dibayar} berhasil disimpan!");
+            ->with('success', "Pembayaran SPP bulan {$request->bulan_dibayar} {$request->tahun_dibayar} berhasil disimpan!")
+            ->with('last_pembayaran', $pembayaran->load(['siswa.kelas', 'spp', 'petugas']))
+            ->with('last_pembayaran_id', $pembayaran->id_pembayaran);
     }
 
     public function history(Request $request)
@@ -101,5 +121,46 @@ class PembayaranController extends Controller
         }
 
         return view('transaksi.kuitansi', compact('pembayaran'));
+    }
+
+    public function cetakKartuSpp($nisn)
+    {
+        // Proteksi privasi: Jika yang login adalah siswa, pastikan hanya bisa cetak kartu miliknya sendiri
+        if (Auth::guard('siswa')->check()) {
+            if ($nisn !== Auth::guard('siswa')->user()->nisn) {
+                return back()->with('error', 'Anda tidak berhak mengakses Kartu SPP siswa lain!');
+            }
+        }
+
+        $siswa = Siswa::with(['kelas', 'spp'])->where('nisn', $nisn)->firstOrFail();
+
+        $bulanList = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        // Ambil data pembayaran siswa dipetakan per bulan
+        $pembayaranPerBulan = Pembayaran::with('petugas')
+            ->where('nisn', $siswa->nisn)
+            ->get()
+            ->keyBy('bulan_dibayar');
+
+        $bulanTerbayar = $pembayaranPerBulan->keys()->toArray();
+        $nominalSpp = $siswa->spp->nominal ?? 0;
+        $totalBulanLunas = count($bulanTerbayar);
+        $totalTerbayar = $totalBulanLunas * $nominalSpp;
+        $sisaBulanTunggakan = 12 - $totalBulanLunas;
+        $totalSisaTunggakan = $sisaBulanTunggakan * $nominalSpp;
+
+        return view('transaksi.kartu_spp', compact(
+            'siswa',
+            'bulanList',
+            'pembayaranPerBulan',
+            'bulanTerbayar',
+            'totalBulanLunas',
+            'totalTerbayar',
+            'sisaBulanTunggakan',
+            'totalSisaTunggakan'
+        ));
     }
 }

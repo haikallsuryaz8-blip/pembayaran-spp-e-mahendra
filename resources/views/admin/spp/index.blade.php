@@ -1,134 +1,167 @@
 @extends('layouts.app')
 
-@section('title', 'Data SPP')
+@section('title', 'Tarif SPP')
 
 @section('content')
-<div class="space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-bold text-slate-800">Data SPP</h1>
-            <p class="text-xs text-slate-400">Atur nominal tarif SPP per tahun ajaran</p>
-        </div>
-        <button onclick="document.getElementById('modalTambah').classList.remove('hidden')"
-                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-md transition flex items-center space-x-2">
-            <i class="fa-solid fa-plus"></i>
-            <span>Tambah Tarif SPP</span>
-        </button>
-    </div>
 
-    <!-- Table Card -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-                <thead>
-                    <tr class="bg-slate-50 border-b border-slate-200/80 text-xs text-slate-500 uppercase tracking-wider">
-                        <th class="py-3.5 px-4 font-semibold">No</th>
-                        <th class="py-3.5 px-4 font-semibold">Tahun</th>
-                        <th class="py-3.5 px-4 font-semibold">Nominal Per Bulan</th>
-                        <th class="py-3.5 px-4 font-semibold text-right">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($spp as $index => $item)
-                        <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-3.5 px-4 text-slate-500 text-xs">{{ $spp->firstItem() + $index }}</td>
-                            <td class="py-3.5 px-4 font-bold text-slate-800">Tahun {{ $item->tahun }}</td>
-                            <td class="py-3.5 px-4 font-semibold text-emerald-600">Rp {{ number_format($item->nominal, 0, ',', '.') }}</td>
-                            <td class="py-3.5 px-4 text-right space-x-2">
-                                <button onclick="editSpp({{ $item->id_spp }}, '{{ $item->tahun }}', '{{ $item->nominal }}')"
-                                        class="p-2 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 transition text-xs">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </button>
-                                <form action="{{ route('spp.destroy', $item->id_spp) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus data tarif SPP ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition text-xs">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="py-8 text-center text-slate-400">Belum ada data tarif SPP</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-        <div class="p-4 border-t border-slate-100">
-            {{ $spp->links() }}
-        </div>
+<div class="page-header-container">
+    <div>
+        <h1 class="page-header-title">Master Tarif SPP</h1>
+        <p class="page-header-desc">Penetapan besaran tarif bulanan iuran SPP menurut tahun ajaran</p>
+    </div>
+    <div>
+        <button type="button" class="btn btn-pro btn-pro-primary" data-bs-toggle="modal" data-bs-target="#modalTambahSpp">
+            <i class="bi bi-plus-lg"></i>
+            <span>Tambah Tarif Baru</span>
+        </button>
     </div>
 </div>
 
-<!-- Modal Tambah SPP -->
-<div id="modalTambah" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-lg text-slate-800">Tambah Tarif SPP</h3>
-            <button onclick="document.getElementById('modalTambah').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
+<div class="card-pro">
+    <div class="card-pro-header">
+        <h2 class="card-pro-title">
+            <i class="bi bi-tags text-muted"></i>
+            <span>Daftar Ketetapan Tarif SPP</span>
+        </h2>
+        <span class="text-muted small">Total: {{ $spp->total() }} Ketetapan</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table-pro">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">ID</th>
+                    <th>Tahun Ajaran</th>
+                    <th>Besaran Nominal Bulanan</th>
+                    <th>Format Terbilang</th>
+                    <th class="text-center" style="width: 100px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($spp as $s)
+                    <tr>
+                        <td class="text-muted" style="font-size: 12px;">#{{ $s->id_spp }}</td>
+                        <td>
+                            <strong class="text-dark">Tahun {{ $s->tahun }}</strong>
+                        </td>
+                        <td>
+                            <strong class="text-dark">Rp {{ number_format($s->nominal, 0, ',', '.') }}</strong>
+                        </td>
+                        <td class="text-muted" style="font-size: 12px;">
+                            IDR {{ number_format($s->nominal, 2) }}
+                        </td>
+                        <td class="text-center text-nowrap">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <button type="button" class="btn btn-pro btn-pro-outline btn-sm py-1 px-2" title="Edit"
+                                    data-bs-toggle="modal" data-bs-target="#modalEditSpp"
+                                    data-id="{{ $s->id_spp }}"
+                                    data-tahun="{{ $s->tahun }}"
+                                    data-nominal="{{ $s->nominal }}">
+                                    <i class="bi bi-pencil text-muted"></i>
+                                </button>
+                                <form action="{{ route('spp.destroy', $s->id_spp) }}" method="POST" class="d-inline m-0 p-0"
+                                    onsubmit="return confirm('Hapus tarif SPP tahun {{ $s->tahun }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-pro btn-pro-outline btn-sm py-1 px-2" title="Hapus">
+                                        <i class="bi bi-trash text-danger"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            Belum ada master tarif SPP.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    @if($spp->hasPages())
+        <div class="card-pro-footer bg-white">
+            {{ $spp->links() }}
         </div>
-        <form action="{{ route('spp.store') }}" method="POST" class="space-y-4">
-            @csrf
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Tahun</label>
-                <input type="number" name="tahun" required placeholder="Contoh: 2026" value="{{ date('Y') }}"
-                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Nominal Per Bulan (Rp)</label>
-                <input type="number" name="nominal" required placeholder="Contoh: 400000"
-                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button type="button" onclick="document.getElementById('modalTambah').classList.add('hidden')"
-                        class="px-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-600 font-medium hover:bg-slate-50">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow">Simpan</button>
-            </div>
-        </form>
+    @endif
+</div>
+
+<!-- Modal Tambah SPP -->
+<div class="modal fade" id="modalTambahSpp" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow-sm rounded-2">
+            <form action="{{ route('spp.store') }}" method="POST">
+                @csrf
+                <div class="modal-header border-bottom py-3">
+                    <h5 class="modal-title fw-bold fs-6">Tambah Ketetapan Tarif SPP</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label-pro">Tahun Ajaran (4 Digit Angka)</label>
+                        <input type="number" name="tahun" class="form-control form-control-pro" placeholder="Contoh: 2026" min="2020" max="2099" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-pro">Besaran Nominal Bulanan (Rp)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted" style="font-size:12px;">Rp</span>
+                            <input type="number" name="nominal" class="form-control form-control-pro" placeholder="Contoh: 600000" min="10000" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light py-2">
+                    <button type="button" class="btn btn-pro btn-pro-outline" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-pro btn-pro-primary">Simpan Tarif</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
 <!-- Modal Edit SPP -->
-<div id="modalEdit" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-lg text-slate-800">Edit Tarif SPP</h3>
-            <button onclick="document.getElementById('modalEdit').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
+<div class="modal fade" id="modalEditSpp" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow-sm rounded-2">
+            <form id="formEditSpp" action="" method="POST">
+                @csrf
+                @method('PUT')
+                <div class="modal-header border-bottom py-3">
+                    <h5 class="modal-title fw-bold fs-6">Edit Ketetapan Tarif SPP</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label-pro">Tahun Ajaran</label>
+                        <input type="number" name="tahun" id="edit_tahun" class="form-control form-control-pro" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-pro">Nominal Bulanan (Rp)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted" style="font-size:12px;">Rp</span>
+                            <input type="number" name="nominal" id="edit_nominal" class="form-control form-control-pro" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light py-2">
+                    <button type="button" class="btn btn-pro btn-pro-outline" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-pro btn-pro-primary">Perbarui Tarif</button>
+                </div>
+            </form>
         </div>
-        <form id="formEditSpp" method="POST" class="space-y-4">
-            @csrf
-            @method('PUT')
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Tahun</label>
-                <input type="number" name="tahun" id="editTahun" required
-                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1 uppercase">Nominal Per Bulan (Rp)</label>
-                <input type="number" name="nominal" id="editNominal" required
-                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button type="button" onclick="document.getElementById('modalEdit').classList.add('hidden')"
-                        class="px-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-600 font-medium hover:bg-slate-50">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow">Perbarui</button>
-            </div>
-        </form>
     </div>
 </div>
 
+@endsection
+
+@section('scripts')
 <script>
-    function editSpp(id, tahun, nominal) {
+    document.getElementById('modalEditSpp').addEventListener('show.bs.modal', function (event) {
+        const btn = event.relatedTarget;
+        const id = btn.getAttribute('data-id');
         document.getElementById('formEditSpp').action = '/spp/' + id;
-        document.getElementById('editTahun').value = tahun;
-        document.getElementById('editNominal').value = nominal;
-        document.getElementById('modalEdit').classList.remove('hidden');
-    }
+        document.getElementById('edit_tahun').value = btn.getAttribute('data-tahun');
+        document.getElementById('edit_nominal').value = btn.getAttribute('data-nominal');
+    });
 </script>
 @endsection

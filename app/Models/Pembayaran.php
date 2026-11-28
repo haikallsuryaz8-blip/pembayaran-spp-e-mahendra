@@ -19,7 +19,9 @@ class Pembayaran extends Model
         'bulan_dibayar',
         'tahun_dibayar',
         'id_spp',
-        'jumlah_bayar'
+        'jumlah_bayar',
+        'metode_pembayaran',
+        'nomor_referensi'
     ];
 
     public function petugas()
