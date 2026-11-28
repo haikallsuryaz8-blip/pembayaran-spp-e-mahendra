@@ -23,10 +23,14 @@
                     Panel monitoring kas SPP SMK Jakarta Pusat 1. Arus pembayaran terintegrasi langsung dengan database PostgreSQL Cloud.
                 </p>
             </div>
-            <div class="flex items-center space-x-3">
+            <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('transaksi.index') }}" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition active:scale-95 flex items-center space-x-2">
                     <i class="fa-solid fa-cash-register"></i>
                     <span>Buka Loket Transaksi</span>
+                </a>
+                <a href="{{ route('laporan.index') }}" class="bg-slate-800/80 hover:bg-slate-700 text-white font-semibold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-600 transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-file-invoice-dollar text-emerald-400"></i>
+                    <span>Rekap Laporan</span>
                 </a>
             </div>
         </div>

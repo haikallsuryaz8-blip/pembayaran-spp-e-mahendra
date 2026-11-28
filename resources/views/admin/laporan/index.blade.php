@@ -9,6 +9,48 @@
         <p class="text-xs text-slate-400">Filter dan cetak rekapitulasi data pembayaran SPP siswa</p>
     </div>
 
+    <!-- Preset Unduhan Cepat: Rekap Bulanan & Tahunan -->
+    <div class="bg-gradient-to-r from-slate-900 to-indigo-950 rounded-2xl p-5 text-white shadow-sm border border-slate-800">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
+                    Quick Export
+                </span>
+                <h3 class="text-base font-bold text-white mt-1">Unduhan Cepat Rekapitulasi SPP</h3>
+                <p class="text-xs text-slate-300 mt-0.5">Pilih periode instan untuk langsung mencetak atau mengunduh Excel rekapitulasi:</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Unduh Rekap Bulan Ini -->
+                <div class="inline-flex rounded-xl shadow-xs overflow-hidden border border-slate-700">
+                    <a href="{{ route('laporan.cetak', ['tgl_mulai' => date('Y-m-01'), 'tgl_selesai' => date('Y-m-t')]) }}" target="_blank"
+                       class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-3.5 py-2 flex items-center space-x-1.5 transition">
+                        <i class="fa-solid fa-calendar-days text-[11px]"></i>
+                        <span>Cetak Bulan Ini ({{ date('F Y') }})</span>
+                    </a>
+                    <a href="{{ route('laporan.excel', ['tgl_mulai' => date('Y-m-01'), 'tgl_selesai' => date('Y-m-t')]) }}"
+                       title="Download Excel Bulan Ini"
+                       class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-2.5 py-2 flex items-center transition border-l border-emerald-500/30">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </a>
+                </div>
+
+                <!-- Unduh Rekap Tahun Ini -->
+                <div class="inline-flex rounded-xl shadow-xs overflow-hidden border border-slate-700">
+                    <a href="{{ route('laporan.cetak', ['tgl_mulai' => date('Y-01-01'), 'tgl_selesai' => date('Y-12-31')]) }}" target="_blank"
+                       class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-3.5 py-2 flex items-center space-x-1.5 transition">
+                        <i class="fa-solid fa-calendar text-[11px]"></i>
+                        <span>Cetak 1 Tahun ({{ date('Y') }})</span>
+                    </a>
+                    <a href="{{ route('laporan.excel', ['tgl_mulai' => date('Y-01-01'), 'tgl_selesai' => date('Y-12-31')]) }}"
+                       title="Download Excel 1 Tahun Ini"
+                       class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-2.5 py-2 flex items-center transition border-l border-emerald-500/30">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Filter Card -->
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
         <form action="{{ route('laporan.index') }}" method="GET" class="space-y-4">

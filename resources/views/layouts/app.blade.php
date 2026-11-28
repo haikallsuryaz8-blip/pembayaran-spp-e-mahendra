@@ -65,6 +65,15 @@
                         <span>Riwayat Kuitansi Kas</span>
                     </a>
 
+                    <div class="px-3 pt-4 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        Laporan & Rekap
+                    </div>
+                    <a href="{{ route('laporan.index') }}" 
+                       class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all {{ request()->routeIs('laporan.*') ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        <i class="fa-solid fa-file-invoice-dollar w-4 text-center {{ request()->routeIs('laporan.*') ? 'text-white' : 'text-emerald-400' }}"></i>
+                        <span>Rekapitulasi Laporan</span>
+                    </a>
+
                     @if(auth('petugas')->user()->level === 'admin')
                         <div class="px-3 pt-4 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                             Master Data (Admin)
@@ -88,15 +97,6 @@
                            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all {{ request()->routeIs('petugas.*') ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                             <i class="fa-solid fa-users-gear w-4 text-center {{ request()->routeIs('petugas.*') ? 'text-white' : 'text-indigo-400' }}"></i>
                             <span>Manajemen Petugas</span>
-                        </a>
-
-                        <div class="px-3 pt-4 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                            Pelaporan
-                        </div>
-                        <a href="{{ route('laporan.index') }}" 
-                           class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all {{ request()->routeIs('laporan.*') ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                            <i class="fa-solid fa-file-invoice-dollar w-4 text-center {{ request()->routeIs('laporan.*') ? 'text-white' : 'text-emerald-400' }}"></i>
-                            <span>Rekapitulasi Laporan</span>
                         </a>
                     @endif
                 @else

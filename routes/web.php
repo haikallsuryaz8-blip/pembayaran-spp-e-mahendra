@@ -29,6 +29,11 @@ Route::middleware(['role:admin,petugas'])->group(function () {
     Route::post('/transaksi', [PembayaranController::class, 'store'])->name('transaksi.store');
     Route::get('/transaksi/history', [PembayaranController::class, 'history'])->name('transaksi.history');
     Route::get('/transaksi/kuitansi/{id}', [PembayaranController::class, 'cetakKuitansi'])->name('transaksi.kuitansi');
+
+    // Rekapitulasi Laporan (Bisa diakses Admin & Petugas TU)
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/cetak', [LaporanController::class, 'cetak'])->name('laporan.cetak');
+    Route::get('/laporan/excel', [LaporanController::class, 'exportExcel'])->name('laporan.excel');
 });
 
 // Khusus Role: Administrator Saja
@@ -44,11 +49,6 @@ Route::middleware(['role:admin'])->group(function () {
 
     // CRUD Siswa
     Route::resource('siswa', SiswaController::class)->except(['create', 'show', 'edit']);
-
-    // Generate Laporan
-    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
-    Route::get('/laporan/cetak', [LaporanController::class, 'cetak'])->name('laporan.cetak');
-    Route::get('/laporan/excel', [LaporanController::class, 'exportExcel'])->name('laporan.excel');
 });
 
 // Khusus Role: Siswa Saja
