@@ -254,10 +254,10 @@
         new Chart(ctxTren, {
             type: 'line',
             data: {
-                labels: {!! json_encode($chartLabels) !!},
+                labels: {!! json_encode($namaBulan ?? ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']) !!},
                 datasets: [{
                     label: 'Kas SPP Masuk (Rp)',
-                    data: {!! json_encode($chartData) !!},
+                    data: {!! json_encode($trenBulananData ?? [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) !!},
                     borderColor: '#2563eb',
                     borderWidth: 2.5,
                     backgroundColor: gradientBlue,
