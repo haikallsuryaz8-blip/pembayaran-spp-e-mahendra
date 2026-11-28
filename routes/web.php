@@ -54,4 +54,5 @@ Route::middleware(['role:admin'])->group(function () {
 // Khusus Role: Siswa Saja
 Route::middleware(['role:siswa'])->group(function () {
     Route::get('/siswa/history', [SiswaPortalController::class, 'history'])->name('siswa.history');
+    Route::get('/siswa/kartu-spp/{nisn}', [PembayaranController::class, 'cetakKartuSpp'])->name('siswa.kartu_spp');
 });

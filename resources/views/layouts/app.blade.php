@@ -264,10 +264,12 @@
                     <span class="text-[10px]">12 Bulan</span>
                 </a>
 
-                <a href="{{ route('siswa.kartu_spp', auth('siswa')->user()->nisn) }}" target="_blank" class="flex flex-col items-center py-1 px-3 rounded-xl text-emerald-600 font-semibold">
-                    <i class="fa-solid fa-print text-base mb-0.5"></i>
-                    <span class="text-[10px]">Cetak Kartu</span>
-                </a>
+                @if(auth('siswa')->check())
+                    <a href="{{ route('siswa.kartu_spp', auth('siswa')->user()->nisn) }}" target="_blank" class="flex flex-col items-center py-1 px-3 rounded-xl text-emerald-600 font-semibold">
+                        <i class="fa-solid fa-print text-base mb-0.5"></i>
+                        <span class="text-[10px]">Cetak Kartu</span>
+                    </a>
+                @endif
             @endif
         </div>
     </nav>
