@@ -4,337 +4,488 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kuitansi SPP - {{ $pembayaran->siswa->nama ?? 'Siswa' }} - SMK JAKARTA PUSAT 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #e8ecf0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
             min-height: 100vh;
-            padding: 20px;
-        }
-        .page-wrapper {
+            padding: 28px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 16px;
-            width: 100%;
         }
-        /* Tombol aksi (hanya tampil di layar, hilang saat print) */
+
         .action-bar {
             display: flex;
-            gap: 10px;
+            gap: 12px;
+            margin-bottom: 22px;
         }
-        .btn-print {
-            background: #1a56db;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 24px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
+        .btn-action {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
-        }
-        .btn-close-win {
-            background: #6b7280;
-            color: #fff;
+            padding: 10px 22px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border-radius: 10px;
             border: none;
-            border-radius: 8px;
-            padding: 10px 20px;
-            font-size: 14px;
-            font-weight: 600;
             cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
         }
-        /* Kartu Kuitansi Utama */
-        .kuitansi-card {
-            background: #fff;
-            width: 540px;
+        .btn-print {
+            background: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+        .btn-print:hover {
+            background: #1e293b;
+            transform: translateY(-1px);
+        }
+        .btn-close {
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-close:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Lembar Dokumen Kuitansi Resmi */
+        .invoice-sheet {
+            background: #ffffff;
+            width: 680px;
             max-width: 100%;
-            border-radius: 4px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            padding: 36px 42px;
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
         }
-        /* Header Kuitansi — stripe biru atas */
-        .kuitansi-header {
-            background: #1a3c8f;
-            color: #fff;
-            padding: 18px 24px;
-            text-align: center;
-            border-bottom: 4px solid #f59e0b;
+
+        /* Aksen garis watermark atas */
+        .invoice-sheet::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #2563eb, #38bdf8, #059669);
         }
-        .kuitansi-header .sekolah-nama {
-            font-size: 16px;
+
+        /* Kop Surat Sekolah */
+        .kop-surat {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 24px;
+        }
+        .kop-logo {
+            width: 64px;
+            height: 64px;
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            flex-shrink: 0;
+            line-height: 1.1;
+        }
+        .kop-logo span:first-child {
+            font-size: 20px;
             letter-spacing: 0.5px;
-            text-transform: uppercase;
         }
-        .kuitansi-header .sekolah-alamat {
-            font-size: 10.5px;
-            color: #bfdbfe;
-            margin-top: 2px;
+        .kop-logo span:last-child {
+            font-size: 8.5px;
+            font-weight: 600;
+            opacity: 0.75;
+            letter-spacing: 1px;
         }
-        .kuitansi-header .doc-title {
-            margin-top: 10px;
-            background: #f59e0b;
-            color: #1a3c8f;
+        .kop-detail {
+            flex-grow: 1;
+        }
+        .kop-instansi {
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 700;
+            color: #64748b;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            padding: 4px 16px;
-            border-radius: 20px;
-            display: inline-block;
+            margin-bottom: 2px;
         }
-        /* Nomor & tanggal */
-        .kuitansi-meta {
+        .kop-nama {
+            font-size: 21px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+        .kop-alamat {
+            font-size: 11px;
+            color: #475569;
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        /* Bar Judul Kuitansi & Status Lunas */
+        .receipt-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 10px 24px;
-            background: #f0f4ff;
-            border-bottom: 1px solid #e5e7eb;
+            align-items: flex-end;
+            margin-bottom: 24px;
+        }
+        .receipt-title-box h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.2px;
+        }
+        .receipt-title-box p {
             font-size: 11.5px;
+            color: #64748b;
+            margin-top: 3px;
         }
-        .kuitansi-meta .no-kuitansi {
-            font-weight: 700;
-            color: #1a3c8f;
-            letter-spacing: 0.5px;
-        }
-        .kuitansi-meta .tgl-cetak {
-            color: #4b5563;
-        }
-        /* Body Data */
-        .kuitansi-body {
-            padding: 20px 24px;
-        }
-        .data-group {
-            margin-bottom: 14px;
-        }
-        .data-group-title {
-            font-size: 10px;
-            font-weight: 700;
-            color: #6b7280;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 8px;
-            padding-bottom: 4px;
-            border-bottom: 1px dashed #e5e7eb;
-        }
-        .data-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 5px;
-            font-size: 12.5px;
-        }
-        .data-label {
-            color: #6b7280;
-            min-width: 130px;
-            flex-shrink: 0;
-        }
-        .data-value {
-            font-weight: 600;
-            color: #111827;
-            text-align: right;
-            flex: 1;
-        }
-        /* Box Total */
-        .total-box {
-            background: #f0f4ff;
-            border: 2px solid #1a3c8f;
-            border-radius: 8px;
-            padding: 14px 20px;
-            margin: 16px 0;
-            display: flex;
-            justify-content: space-between;
+        .badge-verified {
+            display: inline-flex;
             align-items: center;
-        }
-        .total-box .total-label {
+            gap: 6px;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 6px 14px;
+            border-radius: 9999px;
             font-size: 12px;
             font-weight: 700;
-            color: #374151;
-            text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        .total-box .total-nominal {
-            font-size: 22px;
-            font-weight: 800;
-            color: #1a3c8f;
+        .badge-verified::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #10b981;
+            border-radius: 50%;
         }
-        .status-lunas {
-            display: inline-block;
-            background: #dcfce7;
-            color: #15803d;
-            font-size: 11px;
+
+        /* Metadata Ringkas */
+        .meta-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+        .meta-col {
+            display: flex;
+            flex-direction: column;
+        }
+        .meta-label {
+            font-size: 10px;
             font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 20px;
-            border: 1px solid #86efac;
-            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #64748b;
+            margin-bottom: 3px;
         }
-        /* Tanda tangan */
-        .ttd-section {
+        .meta-val {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f172a;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Tabel Rincian Pembayaran Elegan */
+        .billing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+        .billing-table th {
+            text-align: left;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #475569;
+            padding: 10px 14px;
+            border-bottom: 2px solid #e2e8f0;
+            background: #fafafa;
+        }
+        .billing-table td {
+            padding: 13px 14px;
+            font-size: 12.5px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+        .billing-table tr:last-child td {
+            border-bottom: 2px solid #0f172a;
+        }
+        .billing-item-name {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 3px;
+        }
+        .billing-item-sub {
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Kotak Total Pelunasan */
+        .amount-summary {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 32px;
+        }
+        .amount-box {
+            width: 320px;
+        }
+        .amount-row {
             display: flex;
             justify-content: space-between;
-            margin-top: 20px;
-            padding-top: 16px;
-            border-top: 1px dashed #d1d5db;
+            align-items: center;
+            font-size: 12.5px;
+            padding: 6px 0;
+            color: #475569;
         }
-        .ttd-box {
+        .amount-row.total-highlight {
+            border-top: 2px solid #0f172a;
+            margin-top: 6px;
+            padding-top: 10px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .total-nominal {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Kolom Tanda Tangan */
+        .signatures-wrapper {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .sig-col {
+            width: 220px;
             text-align: center;
-            width: 44%;
-            font-size: 11.5px;
-            color: #374151;
         }
-        .ttd-box .ttd-label {
+        .sig-role {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 60px;
+            line-height: 1.4;
+        }
+        .sig-name {
+            font-size: 12.5px;
             font-weight: 700;
-            margin-bottom: 50px;
+            color: #0f172a;
+            border-bottom: 1.5px solid #0f172a;
+            padding-bottom: 4px;
+            margin-bottom: 4px;
         }
-        .ttd-box .ttd-nama {
-            font-weight: 700;
-            border-top: 1px solid #374151;
-            padding-top: 4px;
-            margin-top: 4px;
+        .sig-sub {
+            font-size: 10px;
+            color: #64748b;
         }
-        /* Footer */
-        .kuitansi-footer {
-            background: #f9fafb;
-            border-top: 1px solid #e5e7eb;
-            padding: 10px 24px;
-            text-align: center;
+
+        /* Footer Nota */
+        .receipt-footer {
+            margin-top: 36px;
+            padding-top: 14px;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             font-size: 10.5px;
-            color: #9ca3af;
+            color: #94a3b8;
         }
-        /* Print */
+
+        /* Mode Print */
         @media print {
             body {
-                background: #fff;
+                background: #ffffff;
                 padding: 0;
-                display: block;
             }
             .action-bar { display: none !important; }
-            .kuitansi-card {
+            .invoice-sheet {
+                border: none;
                 box-shadow: none;
-                border-radius: 0;
+                padding: 0;
                 width: 100%;
                 max-width: 100%;
+                border-radius: 0;
             }
+            .invoice-sheet::before { display: none; }
         }
     </style>
 </head>
 <body>
-<div class="page-wrapper">
-    <!-- Tombol Aksi -->
+
+    <!-- Tombol Aksi (Hanya di Layar) -->
     <div class="action-bar no-print">
-        <button class="btn-print" onclick="window.print()">
-            🖨️ Cetak Kuitansi
+        <button class="btn-action btn-print" onclick="window.print()">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+                <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+            </svg>
+            Cetak Kuitansi Resmi / PDF
         </button>
-        <button class="btn-close-win" onclick="window.close()">✕ Tutup</button>
+        <button class="btn-action btn-close" onclick="window.close()">Tutup Jendela</button>
     </div>
 
-    <!-- Kartu Kuitansi -->
-    <div class="kuitansi-card">
+    <!-- Lembar Dokumen Kuitansi Resmi -->
+    <div class="invoice-sheet">
 
-        <!-- Header -->
-        <div class="kuitansi-header">
-            <div class="sekolah-nama">SMK JAKARTA PUSAT 1</div>
-            <div class="sekolah-alamat">Jl. Abdul Muis No. 44, Petojo Selatan, Gambir, Jakarta Pusat 10160 | Telp. (021) 3843975</div>
-            <div class="doc-title">📄 Bukti Pembayaran SPP Resmi</div>
-        </div>
-
-        <!-- Meta: No Kuitansi & Tanggal -->
-        <div class="kuitansi-meta">
-            <span class="no-kuitansi">No. : SPP/{{ date('Y', strtotime($pembayaran->tgl_bayar)) }}/{{ str_pad($pembayaran->id_pembayaran, 5, '0', STR_PAD_LEFT) }}</span>
-            <span class="tgl-cetak">Tanggal Bayar: <strong>{{ \Carbon\Carbon::parse($pembayaran->tgl_bayar)->locale('id')->isoFormat('D MMMM Y') }}</strong></span>
-        </div>
-
-        <!-- Body -->
-        <div class="kuitansi-body">
-
-            <!-- Data Siswa -->
-            <div class="data-group">
-                <div class="data-group-title">📋 Data Siswa</div>
-                <div class="data-row">
-                    <span class="data-label">Nama Lengkap</span>
-                    <span class="data-value">{{ $pembayaran->siswa->nama ?? '-' }}</span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">NISN / NIS</span>
-                    <span class="data-value">{{ $pembayaran->nisn }} / {{ $pembayaran->siswa->nis ?? '-' }}</span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Kelas / Jurusan</span>
-                    <span class="data-value">{{ $pembayaran->siswa->kelas->nama_kelas ?? '-' }} – {{ $pembayaran->siswa->kelas->kompetensi_keahlian ?? '-' }}</span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Tahun Ajaran</span>
-                    <span class="data-value">{{ $pembayaran->spp->tahun ?? '2026' }}</span>
-                </div>
+        <!-- Kop Surat Resmi Sekolah -->
+        <div class="kop-surat">
+            <div class="kop-logo">
+                <span>JP1</span>
+                <span>JAKPUS</span>
             </div>
-
-            <!-- Detail Pembayaran -->
-            <div class="data-group">
-                <div class="data-group-title">💰 Rincian Pembayaran</div>
-                <div class="data-row">
-                    <span class="data-label">Jenis Pembayaran</span>
-                    <span class="data-value">SPP (Sumbangan Pembinaan Pendidikan)</span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Periode Bayar</span>
-                    <span class="data-value"><strong>{{ $pembayaran->bulan_dibayar }} {{ $pembayaran->tahun_dibayar }}</strong></span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Metode Bayar</span>
-                    <span class="data-value"><strong>{{ $pembayaran->metode_pembayaran ?: 'Tunai' }}</strong></span>
-                </div>
-                @if($pembayaran->nomor_referensi)
-                <div class="data-row">
-                    <span class="data-label">No. Referensi / Trx ID</span>
-                    <span class="data-value" style="font-family: monospace;">{{ $pembayaran->nomor_referensi }}</span>
-                </div>
-                @endif
-                <div class="data-row">
-                    <span class="data-label">Diterima Oleh</span>
-                    <span class="data-value">{{ $pembayaran->petugas->nama_petugas ?? 'Kasir TU' }}</span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Waktu Transaksi</span>
-                    <span class="data-value">{{ \Carbon\Carbon::parse($pembayaran->created_at)->timezone('Asia/Jakarta')->locale('id')->isoFormat('D MMM Y, HH:mm') }} WIB</span>
-                </div>
-            </div>
-
-            <!-- Total Bayar -->
-            <div class="total-box">
-                <div>
-                    <div class="total-label">Total Dibayarkan</div>
-                    <span class="status-lunas">✓ LUNAS</span>
-                </div>
-                <div class="total-nominal">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</div>
-            </div>
-
-            <!-- Tanda Tangan -->
-            <div class="ttd-section">
-                <div class="ttd-box">
-                    <div class="ttd-label">Penerima / Siswa,</div>
-                    <div class="ttd-nama">( {{ $pembayaran->siswa->nama ?? '...................' }} )</div>
-                </div>
-                <div class="ttd-box">
-                    <div class="ttd-label">Petugas TU / Kasir,</div>
-                    <div class="ttd-nama">( {{ $pembayaran->petugas->nama_petugas ?? '...................' }} )</div>
+            <div class="kop-detail">
+                <div class="kop-instansi">Pemerintah Provinsi DKI Jakarta &bull; Dinas Pendidikan</div>
+                <div class="kop-nama">SMK JAKARTA PUSAT 1</div>
+                <div class="kop-alamat">
+                    Jl. Abdul Muis No. 44, Petojo Selatan, Gambir, Jakarta Pusat 10160 &bull; Telp. (021) 3843975<br>
+                    Website: www.smkjakartapusat1.sch.id &bull; NPSN: 20100108
                 </div>
             </div>
         </div>
 
-        <!-- Footer -->
-        <div class="kuitansi-footer">
-            Simpan kuitansi ini sebagai bukti pembayaran yang sah &bull; Dicetak dari SIM SPP Online SMK Jakarta Pusat 1 &bull; &copy; 2026
+        <!-- Judul & Status Dokumen -->
+        <div class="receipt-header">
+            <div class="receipt-title-box">
+                <h2>BUKTI PEMBAYARAN IURAN SPP</h2>
+                <p>Dokumen tanda bukti penerimaan kas resmi yang disahkan oleh Loket Tata Usaha.</p>
+            </div>
+            <div>
+                <span class="badge-verified">LUNAS &bull; TERVERIFIKASI</span>
+            </div>
         </div>
+
+        <!-- Metadata Transaksi -->
+        <div class="meta-strip">
+            <div class="meta-col">
+                <span class="meta-label">Nomor Kuitansi</span>
+                <span class="meta-val">SPP/{{ date('Y', strtotime($pembayaran->tgl_bayar)) }}/{{ str_pad($pembayaran->id_pembayaran, 5, '0', STR_PAD_LEFT) }}</span>
+            </div>
+            <div class="meta-col">
+                <span class="meta-label">Tanggal Bayar</span>
+                <span class="meta-val">{{ \Carbon\Carbon::parse($pembayaran->tgl_bayar)->locale('id')->isoFormat('D MMMM Y') }}</span>
+            </div>
+            <div class="meta-col">
+                <span class="meta-label">Waktu Transaksi (WIB)</span>
+                <span class="meta-val">{{ \Carbon\Carbon::parse($pembayaran->created_at)->timezone('Asia/Jakarta')->locale('id')->isoFormat('D MMM Y, HH:mm') }} WIB</span>
+            </div>
+        </div>
+
+        <!-- Rincian Siswa & Pembayaran -->
+        <table class="billing-table">
+            <thead>
+                <tr>
+                    <th style="width: 50%;">Keterangan & Rincian Tagihan</th>
+                    <th style="width: 25%;">Identitas Siswa</th>
+                    <th style="width: 25%; text-align: right;">Jumlah</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="billing-item-name">Sumbangan Pembinaan Pendidikan (SPP)</div>
+                        <div class="billing-item-sub">
+                            Periode Bulan: <strong>{{ $pembayaran->bulan_dibayar }} {{ $pembayaran->tahun_dibayar }}</strong><br>
+                            Metode Bayar: <strong>{{ $pembayaran->metode_pembayaran ?: 'Tunai' }}</strong>
+                            @if($pembayaran->nomor_referensi)
+                                &bull; Ref: <code>{{ $pembayaran->nomor_referensi }}</code>
+                            @endif
+                            <br>Kasir Penerima: {{ $pembayaran->petugas->nama_petugas ?? 'Kasir TU' }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="billing-item-name">{{ $pembayaran->siswa->nama ?? '-' }}</div>
+                        <div class="billing-item-sub">
+                            NISN: {{ $pembayaran->nisn }}<br>
+                            NIS: {{ $pembayaran->siswa->nis ?? '-' }}<br>
+                            Kelas: {{ $pembayaran->siswa->kelas->nama_kelas ?? '-' }}<br>
+                            Jurusan: {{ $pembayaran->siswa->kelas->kompetensi_keahlian ?? '-' }}
+                        </div>
+                    </td>
+                    <td style="text-align: right; font-weight: 700; color: #0f172a; font-family: 'Space Grotesk', sans-serif;">
+                        Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Ringkasan Angka Pelunasan -->
+        <div class="amount-summary">
+            <div class="amount-box">
+                <div class="amount-row">
+                    <span>Subtotal Tagihan:</span>
+                    <span style="font-weight: 600;">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
+                </div>
+                <div class="amount-row">
+                    <span>Biaya Administrasi:</span>
+                    <span style="font-weight: 600; color: #16a34a;">Rp 0 (Gratis)</span>
+                </div>
+                <div class="amount-row total-highlight">
+                    <span>TOTAL DIBAYAR:</span>
+                    <span class="total-nominal">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tanda Tangan Dual Approval -->
+        <div class="signatures-wrapper">
+            <div class="sig-col">
+                <div class="sig-role">
+                    Penerima / Siswa,<br>
+                    Tanda tangan bukti setor
+                </div>
+                <div class="sig-name">{{ $pembayaran->siswa->nama ?? 'Siswa Bersangkutan' }}</div>
+                <div class="sig-sub">NISN: {{ $pembayaran->nisn }}</div>
+            </div>
+            <div class="sig-col">
+                <div class="sig-role">
+                    Petugas Loket TU / Kasir,<br>
+                    SMK JAKARTA PUSAT 1
+                </div>
+                <div class="sig-name">{{ $pembayaran->petugas->nama_petugas ?? 'Bagian Keuangan TU' }}</div>
+                <div class="sig-sub">Valid & Sah oleh Sistem Keuangan</div>
+            </div>
+        </div>
+
+        <!-- Footer Dokumen -->
+        <div class="receipt-footer">
+            <div>
+                Simpan kuitansi ini sebagai bukti pembayaran yang sah &bull; Dicetak secara otomatis melalui SIM SPP Online
+            </div>
+            <div>
+                &copy; {{ date('Y') }} SMK JAKARTA PUSAT 1
+            </div>
+        </div>
+
     </div>
-</div>
+
 </body>
 </html>
