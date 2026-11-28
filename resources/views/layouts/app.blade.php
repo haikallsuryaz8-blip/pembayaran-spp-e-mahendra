@@ -248,28 +248,21 @@
                     </a>
                 @endif
             @else
-                <!-- Menu Khusus Mobile Siswa -->
-                <a href="{{ route('siswa.history') }}" class="flex flex-col items-center py-1 px-3 rounded-xl text-blue-600 font-bold">
+                <!-- Menu Khusus Mobile Siswa (Murni Read-Only Monitoring) -->
+                <a href="{{ route('siswa.history') }}" class="flex flex-col items-center py-1 px-4 rounded-xl text-blue-600 font-bold">
                     <i class="fa-solid fa-wallet text-base mb-0.5"></i>
                     <span class="text-[10px]">Tagihan SPP</span>
                 </a>
 
-                <a href="#tabelRiwayat" class="flex flex-col items-center py-1 px-3 rounded-xl text-slate-500">
-                    <i class="fa-solid fa-clock-rotate-left text-base mb-0.5"></i>
-                    <span class="text-[10px]">Riwayat</span>
-                </a>
-
-                <a href="#matriksBulan" class="flex flex-col items-center py-1 px-3 rounded-xl text-slate-500">
+                <a href="#matriksBulan" class="flex flex-col items-center py-1 px-4 rounded-xl text-slate-500 hover:text-blue-600">
                     <i class="fa-solid fa-calendar-check text-base mb-0.5"></i>
                     <span class="text-[10px]">12 Bulan</span>
                 </a>
 
-                @if(auth('siswa')->check())
-                    <a href="{{ route('siswa.kartu_spp', auth('siswa')->user()->nisn) }}" target="_blank" class="flex flex-col items-center py-1 px-3 rounded-xl text-emerald-600 font-semibold">
-                        <i class="fa-solid fa-print text-base mb-0.5"></i>
-                        <span class="text-[10px]">Cetak Kartu</span>
-                    </a>
-                @endif
+                <a href="#tabelRiwayat" class="flex flex-col items-center py-1 px-4 rounded-xl text-slate-500 hover:text-blue-600">
+                    <i class="fa-solid fa-clock-rotate-left text-base mb-0.5"></i>
+                    <span class="text-[10px]">Riwayat Setor</span>
+                </a>
             @endif
         </div>
     </nav>

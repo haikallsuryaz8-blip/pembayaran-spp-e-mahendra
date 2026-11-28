@@ -24,11 +24,12 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware(['role:admin,petugas'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Transaksi Pembayaran & Cetak Kuitansi Resmi
+    // Transaksi Pembayaran, Cetak Kuitansi & Kartu SPP 12 Bulan (Khusus Petugas & Admin)
     Route::get('/transaksi', [PembayaranController::class, 'index'])->name('transaksi.index');
     Route::post('/transaksi', [PembayaranController::class, 'store'])->name('transaksi.store');
     Route::get('/transaksi/history', [PembayaranController::class, 'history'])->name('transaksi.history');
     Route::get('/transaksi/kuitansi/{id}', [PembayaranController::class, 'cetakKuitansi'])->name('transaksi.kuitansi');
+    Route::get('/transaksi/kartu-spp/{nisn}', [PembayaranController::class, 'cetakKartuSpp'])->name('transaksi.kartu_spp');
 
     // Rekapitulasi Laporan (Bisa diakses Admin & Petugas TU)
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
@@ -51,8 +52,7 @@ Route::middleware(['role:admin'])->group(function () {
     Route::resource('siswa', SiswaController::class)->except(['create', 'show', 'edit']);
 });
 
-// Khusus Role: Siswa Saja
+// Khusus Role: Siswa Saja (Murni Monitoring Read-Only)
 Route::middleware(['role:siswa'])->group(function () {
     Route::get('/siswa/history', [SiswaPortalController::class, 'history'])->name('siswa.history');
-    Route::get('/siswa/kartu-spp/{nisn}', [PembayaranController::class, 'cetakKartuSpp'])->name('siswa.kartu_spp');
 });
