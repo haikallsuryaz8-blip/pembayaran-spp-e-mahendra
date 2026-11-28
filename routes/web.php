@@ -11,33 +11,24 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\SiswaPortalController;
 
-// Auth Routes: Dipisah antara Petugas dan Siswa
+// Auth Routes
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// 1. Halaman Login Petugas / Staf TU / Admin
-Route::get('/login', [AuthController::class, 'showLoginPetugas'])->name('login');
-Route::post('/login', [AuthController::class, 'loginPetugas'])->name('login.petugas.post');
-
-// 2. Halaman Login Khusus Siswa
-Route::get('/login-siswa', [AuthController::class, 'showLoginSiswa'])->name('login.siswa');
-Route::post('/login-siswa', [AuthController::class, 'loginSiswa'])->name('login.siswa.post');
-
-// Logout
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Role: Administrator & Petugas TU
 Route::middleware(['role:admin,petugas'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Transaksi Pembayaran, Cetak Kuitansi & Kartu SPP
+    // Transaksi Pembayaran & Cetak Kuitansi Resmi
     Route::get('/transaksi', [PembayaranController::class, 'index'])->name('transaksi.index');
     Route::post('/transaksi', [PembayaranController::class, 'store'])->name('transaksi.store');
     Route::get('/transaksi/history', [PembayaranController::class, 'history'])->name('transaksi.history');
     Route::get('/transaksi/kuitansi/{id}', [PembayaranController::class, 'cetakKuitansi'])->name('transaksi.kuitansi');
-    Route::get('/transaksi/cetak/{id}', [PembayaranController::class, 'cetakKuitansi'])->name('transaksi.cetak');
-    Route::get('/transaksi/kartu-spp/{nisn}', [PembayaranController::class, 'cetakKartuSpp'])->name('transaksi.kartu_spp');
 });
 
 // Khusus Role: Administrator Saja
@@ -60,8 +51,7 @@ Route::middleware(['role:admin'])->group(function () {
     Route::get('/laporan/excel', [LaporanController::class, 'exportExcel'])->name('laporan.excel');
 });
 
-// Khusus Role: Siswa Saja (Portal Mandiri)
+// Khusus Role: Siswa Saja
 Route::middleware(['role:siswa'])->group(function () {
     Route::get('/siswa/history', [SiswaPortalController::class, 'history'])->name('siswa.history');
-    Route::get('/siswa/kartu-spp/{nisn}', [PembayaranController::class, 'cetakKartuSpp'])->name('siswa.kartu_spp');
 });
