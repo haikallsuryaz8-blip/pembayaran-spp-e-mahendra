@@ -5,6 +5,21 @@
 @section('content')
 <div class="space-y-6">
 
+    @if(session('success'))
+        <div class="bg-emerald-500 text-white p-4 rounded-2xl shadow-lg flex items-center justify-between anim-float">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-circle-check text-2xl"></i>
+                <div>
+                    <h4 class="font-bold text-sm">Pembayaran Berhasil!</h4>
+                    <p class="text-xs text-emerald-100">{{ session('success') }}</p>
+                </div>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-white hover:text-emerald-200 p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    @endif
+
     <!-- Header Profil Siswa -->
     <div class="bg-gradient-to-r from-indigo-700 via-indigo-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -301,12 +316,12 @@
                 </div>
 
                 <div class="pt-1">
-                    <!-- Tombol Tunggal: Kirim Bukti ke WhatsApp TU -->
-                    <a id="waQrisLink" href="#" target="_blank"
+                    <!-- Tombol Aksi: Catat Pembayaran & Buka WhatsApp Otomatis -->
+                    <button type="button" onclick="prosesBayarDanKirimWa('QRIS')"
                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-md transition flex items-center justify-center space-x-2">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>Kirim Bukti Pembayaran ke WhatsApp TU</span>
-                    </a>
+                        <span>Selesaikan & Kirim Bukti ke WhatsApp TU</span>
+                    </button>
                 </div>
             </div>
 
@@ -328,12 +343,12 @@
                 </div>
 
                 <div class="pt-1">
-                    <!-- Tombol Tunggal: Tanya / Janji Temu Kasir TU via WA -->
-                    <a id="waTunaiLink" href="#" target="_blank"
-                       class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-md transition flex items-center justify-center space-x-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <!-- Tombol Aksi: Catat Setoran Tunai & Buka WhatsApp Otomatis -->
+                    <button type="button" onclick="prosesBayarDanKirimWa('Tunai')"
+                       class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-md transition flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
                         <span>Konfirmasi Setoran ke Kasir TU via WhatsApp</span>
-                    </a>
+                    </button>
                 </div>
             </div>
         </form>
@@ -351,14 +366,32 @@
         if (!bln) return;
         document.getElementById('labelBulanQris').innerText = bln;
         document.getElementById('labelBulanTunai').innerText = bln;
+    }
 
-        // Update Link WhatsApp QRIS
-        const textQris = `Halo Kasir TU SMK Jakarta Pusat 1, saya ${siswaNama} (NISN: ${siswaNisn}, Kelas: ${siswaKelas}) sudah melakukan pembayaran SPP Bulan ${bln} sebesar Rp ${nominalSpp} via QRIS. Berikut saya lampirkan bukti transfernya, mohon dicek ya Pak/Bu 🙏`;
-        document.getElementById('waQrisLink').href = `https://wa.me/6289513075182?text=${encodeURIComponent(textQris)}`;
+    function prosesBayarDanKirimWa(metode) {
+        const select = document.getElementById('selectBulanBayar');
+        const bln = select.value;
+        if (!bln) {
+            alert('Silakan pilih bulan yang ingin dibayar terlebih dahulu!');
+            return;
+        }
 
-        // Update Link WhatsApp Tunai
-        const textTunai = `Halo Kasir TU SMK Jakarta Pusat 1, saya ${siswaNama} (NISN: ${siswaNisn}, Kelas: ${siswaKelas}) ingin konfirmasi akan melakukan pembayaran SPP Tunai untuk Bulan ${bln} sebesar Rp ${nominalSpp} di loket TU hari ini. Terima kasih 🙏`;
-        document.getElementById('waTunaiLink').href = `https://wa.me/6289513075182?text=${encodeURIComponent(textTunai)}`;
+        document.getElementById('inputMetodePembayaran').value = metode;
+
+        let waText = '';
+        if (metode === 'QRIS') {
+            waText = `Halo Kasir TU SMK Jakarta Pusat 1, saya ${siswaNama} (NISN: ${siswaNisn}, Kelas: ${siswaKelas}) sudah menyelesaikan pembayaran SPP Bulan ${bln} sebesar Rp ${nominalSpp} via QRIS. Berikut saya lampirkan bukti transfernya, mohon dibantu konfirmasi ya Pak/Bu 🙏`;
+        } else {
+            waText = `Halo Kasir TU SMK Jakarta Pusat 1, saya ${siswaNama} (NISN: ${siswaNisn}, Kelas: ${siswaKelas}) konfirmasi melakukan pembayaran SPP Tunai untuk Bulan ${bln} sebesar Rp ${nominalSpp} di loket TU hari ini. Terima kasih 🙏`;
+        }
+
+        const waUrl = `https://wa.me/6289513075182?text=${encodeURIComponent(waText)}`;
+
+        // 1. Buka link WhatsApp staf TU di tab baru
+        window.open(waUrl, '_blank');
+
+        // 2. Submit form untuk catat ke database & otomatis refresh halaman siswa jadi lunas
+        document.getElementById('formSiswaBayar').submit();
     }
 
     function openPaymentModal(selectedBln = null) {
