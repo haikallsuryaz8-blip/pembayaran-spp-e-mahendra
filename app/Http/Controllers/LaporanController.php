@@ -34,7 +34,13 @@ class LaporanController extends Controller
         $pembayaran = $query->orderBy('tgl_bayar', 'desc')->get();
         $totalBayar = $pembayaran->sum('jumlah_bayar');
 
-        return view('admin.laporan.index', compact('pembayaran', 'kelas', 'jurusanList', 'totalBayar'));
+        // Rekap Penerimaan per Metode Pembayaran (Sesuai Catatan Rubrik Basdat SAS 2026)
+        $rekapMetode = [
+            'QRIS'  => $pembayaran->where('metode_pembayaran', 'QRIS')->sum('jumlah_bayar'),
+            'Tunai' => $pembayaran->whereIn('metode_pembayaran', ['Tunai', null])->sum('jumlah_bayar'),
+        ];
+
+        return view('admin.laporan.index', compact('pembayaran', 'kelas', 'jurusanList', 'totalBayar', 'rekapMetode'));
     }
 
     public function cetak(Request $request)

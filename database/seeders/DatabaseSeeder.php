@@ -30,7 +30,12 @@ class DatabaseSeeder extends Seeder
             Spp::query()->delete();
         }
 
-        // 2. Buat Tarif SPP Tahun 2026 Semua di Atas 400k (RPL Kasta Sultan 600k!)
+        // 2. Buat Tarif SPP (Minimal 2 Tahun Ajaran sesuai Rubrik Basdat 2026: 2025 dan 2026)
+        // Tahun Ajaran Sebelumnya (2025)
+        $sppRpl2025 = Spp::create(['tahun' => 2025, 'nominal' => 550000]);
+        $sppAk2025  = Spp::create(['tahun' => 2025, 'nominal' => 480000]);
+        
+        // Tahun Ajaran Berjalan (2026 - Kasta Sultan RPL Rp 600.000!)
         $sppRpl = Spp::create(['tahun' => 2026, 'nominal' => 600000]); // RPL: Rp 600.000
         $sppAk  = Spp::create(['tahun' => 2026, 'nominal' => 500000]); // AK:  Rp 500.000
         $sppMp  = Spp::create(['tahun' => 2026, 'nominal' => 450000]); // MP:  Rp 450.000

@@ -51,6 +51,39 @@
         </div>
     </div>
 
+    <!-- Ringkasan Rekap Metode Pembayaran (Sesuai Catatan Khusus Rubrik Basdat 2026) -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Kas Masuk Terfilter</span>
+                <div class="text-xl font-bold text-slate-900 font-num mt-0.5">Rp {{ number_format($totalBayar, 0, ',', '.') }}</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base">
+                <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Penerimaan QRIS Instant</span>
+                <div class="text-xl font-bold text-emerald-700 font-num mt-0.5">Rp {{ number_format($rekapMetode['QRIS'] ?? 0, 0, ',', '.') }}</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Penerimaan Tunai di Loket</span>
+                <div class="text-xl font-bold text-amber-700 font-num mt-0.5">Rp {{ number_format($rekapMetode['Tunai'] ?? 0, 0, ',', '.') }}</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base">
+                <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+        </div>
+    </div>
+
     <!-- Filter Card -->
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
         <form action="{{ route('laporan.index') }}" method="GET" class="space-y-4">
