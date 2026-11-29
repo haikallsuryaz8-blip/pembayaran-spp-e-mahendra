@@ -11,8 +11,8 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
             <div>
                 <div class="flex items-center space-x-2 text-xs font-semibold text-blue-300 mb-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span>Loket Kasir & Keuangan Aktif</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 anim-glow"></span>
+                    <span class="text-emerald-300 font-bold">Loket Kasir & Keuangan Aktif</span>
                     <span class="text-slate-500">&bull;</span>
                     <span class="text-slate-300">Tahun Ajaran 2026/2027</span>
                 </div>
@@ -40,15 +40,15 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         <!-- Total Kas Terkumpul -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-blue-400 transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 card-interactive">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Kas Diterima</span>
-                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm">
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm shadow-xs">
                     <i class="fa-solid fa-vault"></i>
                 </div>
             </div>
             <div class="mt-3">
-                <div class="text-2xl font-bold text-slate-900 font-num">
+                <div class="text-2xl font-bold text-slate-900 font-num counter-val" data-target="{{ $totalKasAllTime }}">
                     Rp {{ number_format($totalKasAllTime, 0, ',', '.') }}
                 </div>
             </div>
@@ -59,15 +59,15 @@
         </div>
 
         <!-- Partisipasi Siswa -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-emerald-400 transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 card-interactive">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kepatuhan Siswa</span>
-                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shadow-xs">
                     <i class="fa-solid fa-user-check"></i>
                 </div>
             </div>
             <div class="mt-3 flex items-baseline space-x-2">
-                <span class="text-2xl font-bold text-slate-900 font-num">{{ $siswaSudahBayarCount }}</span>
+                <span class="text-2xl font-bold text-slate-900 font-num counter-num" data-target="{{ $siswaSudahBayarCount }}">{{ $siswaSudahBayarCount }}</span>
                 <span class="text-xs text-slate-400">dari {{ $totalSiswa }} Siswa</span>
             </div>
             <div class="mt-3.5 pt-3 border-t border-slate-100">
@@ -76,21 +76,21 @@
                     <span class="text-emerald-700 font-num">{{ $persentasePartisipasi }}%</span>
                 </div>
                 <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                    <div class="bg-emerald-500 h-full rounded-full" style="width: {{ max($persentasePartisipasi, 4) }}%"></div>
+                    <div class="bg-emerald-500 h-full rounded-full transition-all duration-1000 ease-out" style="width: {{ max($persentasePartisipasi, 4) }}%"></div>
                 </div>
             </div>
         </div>
 
         <!-- Rombel Kelas 4 Jurusan -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-purple-400 transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 card-interactive">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Rombongan Belajar</span>
-                <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm">
+                <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm shadow-xs">
                     <i class="fa-solid fa-school"></i>
                 </div>
             </div>
             <div class="mt-3">
-                <div class="text-2xl font-bold text-slate-900 font-num">{{ $totalKelas }} Kelas</div>
+                <div class="text-2xl font-bold text-slate-900 font-num counter-num" data-target="{{ $totalKelas }}">{{ $totalKelas }} Kelas</div>
             </div>
             <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span>Kejuruan:</span>
@@ -99,15 +99,15 @@
         </div>
 
         <!-- Operator Kasir / TU -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-indigo-400 transition">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 card-interactive">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Petugas Keuangan</span>
-                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shadow-xs">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
             </div>
             <div class="mt-3">
-                <div class="text-2xl font-bold text-slate-900 font-num">{{ $totalPetugas }} Operator</div>
+                <div class="text-2xl font-bold text-slate-900 font-num counter-num" data-target="{{ $totalPetugas }}">{{ $totalPetugas }} Operator</div>
             </div>
             <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span class="text-emerald-700 font-semibold flex items-center space-x-1">
@@ -340,6 +340,25 @@
                         }
                     }
                 }
+            }
+        });
+        // Smooth Counter Animation for Metrics
+        const counters = document.querySelectorAll('.counter-num');
+        counters.forEach(c => {
+            const target = +c.getAttribute('data-target');
+            if (target > 0) {
+                let count = 0;
+                const inc = Math.max(1, Math.ceil(target / 30));
+                const update = () => {
+                    count += inc;
+                    if (count < target) {
+                        c.innerText = count;
+                        requestAnimationFrame(update);
+                    } else {
+                        c.innerText = target;
+                    }
+                };
+                update();
             }
         });
     });

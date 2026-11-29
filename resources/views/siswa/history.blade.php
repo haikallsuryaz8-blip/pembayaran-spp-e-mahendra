@@ -287,6 +287,13 @@
 <script>
     function openPaymentModal() {
         document.getElementById('paymentModal').classList.remove('hidden');
+        if (typeof confetti === 'function') {
+            confetti({
+                particleCount: 50,
+                spread: 60,
+                origin: { y: 0.7 }
+            });
+        }
     }
     function closePaymentModal() {
         document.getElementById('paymentModal').classList.add('hidden');

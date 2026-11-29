@@ -128,11 +128,11 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
                         @foreach($bulanList as $bln)
                             @php $lunas = in_array($bln, $bulanTerbayar); @endphp
-                            <div class="p-3 rounded-xl border text-center transition {{ $lunas ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200/80 text-slate-500' }}">
+                            <div class="p-3 rounded-xl border text-center transition-all duration-200 hover:scale-105 cursor-pointer shadow-xs {{ $lunas ? 'bg-emerald-50 border-emerald-300 text-emerald-900 shadow-emerald-100' : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-indigo-300' }}" title="{{ $lunas ? 'Bulan '.$bln.' telah terverifikasi lunas' : 'Klik bulan '.$bln.' untuk langsung memilih' }}" onclick="if(!{{ $lunas ? 'true' : 'false' }}) { const sel = document.querySelector('select[name=bulan_dibayar]'); if(sel) { sel.value = '{{ $bln }}'; sel.scrollIntoView({behavior: 'smooth', block: 'center'}); } }">
                                 <div class="text-xs font-bold">{{ $bln }}</div>
                                 <div class="mt-1">
                                     @if($lunas)
-                                        <span class="inline-flex items-center text-[10px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                                        <span class="inline-flex items-center text-[10px] font-semibold text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-full">
                                             <i class="fa-solid fa-check mr-1"></i> LUNAS
                                         </span>
                                     @else
