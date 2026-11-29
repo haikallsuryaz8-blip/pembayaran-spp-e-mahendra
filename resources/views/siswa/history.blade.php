@@ -342,10 +342,10 @@
 </div>
 
 <script>
-    const siswaNama = "{{ $siswa->nama }}";
-    const siswaNisn = "{{ $siswa->nisn }}";
-    const siswaKelas = "{{ $siswa->kelas->nama_kelas }}";
-    const nominalSpp = "{{ number_format($siswa->spp->nominal, 0, ',', '.') }}";
+    const siswaNama = {!! json_encode(html_entity_decode($siswa->nama, ENT_QUOTES, 'UTF-8')) !!};
+    const siswaNisn = {!! json_encode($siswa->nisn) !!};
+    const siswaKelas = {!! json_encode($siswa->kelas->nama_kelas) !!};
+    const nominalSpp = {!! json_encode(number_format($siswa->spp->nominal, 0, ',', '.')) !!};
 
     function updateSelectedMonth(bln) {
         if (!bln) return;
