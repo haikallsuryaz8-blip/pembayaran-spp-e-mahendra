@@ -93,6 +93,6 @@ class SiswaPortalController extends Controller
             'nomor_referensi' => $ref,
         ]);
 
-        return back()->with('success', "Pembayaran SPP bulan {$request->bulan_dibayar} sebesar Rp " . number_format($siswa->spp->nominal, 0, ',', '.') . " berhasil dicatat ke sistem database!");
+        return back()->with('success', "Pembayaran SPP bulan {$request->bulan_dibayar} sebesar Rp " . number_format($siswa->spp->nominal, 0, ',', '.') . " berhasil diverifikasi dan lunas!");
     }
 }

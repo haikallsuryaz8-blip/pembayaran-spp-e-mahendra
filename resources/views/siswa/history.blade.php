@@ -5,21 +5,6 @@
 @section('content')
 <div class="space-y-6">
 
-    @if(session('success'))
-        <div class="bg-emerald-500 text-white p-4 rounded-2xl shadow-lg flex items-center justify-between anim-float">
-            <div class="flex items-center space-x-3">
-                <i class="fa-solid fa-circle-check text-2xl"></i>
-                <div>
-                    <h4 class="font-bold text-sm">Pembayaran Berhasil!</h4>
-                    <p class="text-xs text-emerald-100">{{ session('success') }}</p>
-                </div>
-            </div>
-            <button onclick="this.parentElement.remove()" class="text-white hover:text-emerald-200 p-1">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-    @endif
-
     <!-- Header Profil Siswa -->
     <div class="bg-gradient-to-r from-indigo-700 via-indigo-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
