@@ -28,8 +28,8 @@
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button type="button" onclick="openPaymentModal()" 
                         class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-3 rounded-2xl shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center justify-center space-x-2 text-xs sm:text-sm">
-                    <i class="fa-solid fa-qrcode text-base"></i>
-                    <span>Bayar SPP Online (QRIS)</span>
+                    <i class="fa-solid fa-credit-card text-base"></i>
+                    <span>Bayar SPP (QRIS / Tunai)</span>
                 </button>
                 <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/20 text-left md:text-right flex-shrink-0">
                     <span class="text-[11px] text-indigo-200 block font-medium">Tahun Ajaran</span>
@@ -211,76 +211,144 @@
 
 </div>
 
-<!-- Modal Interaktif: Bayar SPP Online (QRIS All Payment) -->
-<div id="paymentModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 relative transition-all text-center">
+<!-- Modal Interaktif: Pembayaran SPP Siswa (Pilihan Metode: QRIS vs Tunai) -->
+<div id="paymentModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative transition-all text-center">
         <!-- Close Button -->
         <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100 transition">
             <i class="fa-solid fa-xmark text-lg"></i>
         </button>
 
-        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mx-auto mb-3">
-            <i class="fa-solid fa-qrcode"></i>
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mx-auto mb-2.5">
+            <i class="fa-solid fa-wallet"></i>
         </div>
-        <h3 class="text-base font-bold text-slate-900">Pembayaran SPP Instan</h3>
-        <p class="text-xs text-slate-400">Scan QRIS dari aplikasi m-Banking atau E-Wallet apa saja</p>
+        <h3 class="text-lg font-bold text-slate-900">Pembayaran SPP Siswa</h3>
+        <p class="text-xs text-slate-500 mb-4">Pilih metode pembayaran yang kamu inginkan:</p>
 
-        <!-- Box QRIS All-Payment -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 my-4">
-            <div class="inline-block bg-white p-3 rounded-2xl shadow-sm border border-slate-200 mb-2">
-                <!-- SVG QRIS Dummy Standar Indonesia -->
-                <svg class="w-48 h-48 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="100" height="100" fill="white"/>
-                    <!-- Top Left Marker -->
-                    <rect x="10" y="10" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
-                    <rect x="17" y="17" width="10" height="10" fill="#0f172a"/>
-                    <!-- Top Right Marker -->
-                    <rect x="66" y="10" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
-                    <rect x="73" y="17" width="10" height="10" fill="#0f172a"/>
-                    <!-- Bottom Left Marker -->
-                    <rect x="10" y="66" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
-                    <rect x="17" y="73" width="10" height="10" fill="#0f172a"/>
-                    <!-- Dummy Data Patterns -->
-                    <rect x="42" y="12" width="6" height="6" fill="#0f172a"/>
-                    <rect x="52" y="12" width="6" height="12" fill="#0f172a"/>
-                    <rect x="42" y="26" width="16" height="6" fill="#0f172a"/>
-                    <rect x="12" y="42" width="12" height="6" fill="#0f172a"/>
-                    <rect x="28" y="42" width="6" height="16" fill="#0f172a"/>
-                    <rect x="42" y="42" width="16" height="16" fill="#2563eb"/>
-                    <rect x="66" y="42" width="10" height="8" fill="#0f172a"/>
-                    <rect x="80" y="42" width="8" height="14" fill="#0f172a"/>
-                    <rect x="42" y="66" width="8" height="22" fill="#0f172a"/>
-                    <rect x="56" y="66" width="14" height="6" fill="#0f172a"/>
-                    <rect x="76" y="66" width="12" height="12" fill="#0f172a"/>
-                    <rect x="56" y="78" width="8" height="10" fill="#0f172a"/>
-                    <rect x="70" y="84" width="18" height="6" fill="#0f172a"/>
-                </svg>
-            </div>
-            <div class="text-xs font-bold text-slate-800">QRIS RESMI SMK JAKARTA PUSAT 1</div>
-            <div class="text-[10px] text-slate-400 font-mono mt-0.5">NMID: ID10293847561 &bull; ALL PAYMENT</div>
-            <div class="mt-2 text-[11px] text-slate-500 font-medium">
-                BCA &bull; Mandiri &bull; BRI &bull; BNI &bull; GoPay &bull; OVO &bull; DANA &bull; ShopeePay
-            </div>
+        <!-- Tab Pilihan Metode Pembayaran -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-5">
+            <button type="button" id="tabQrisBtn" onclick="switchPaymentMethod('qris')" class="py-2.5 px-3 rounded-xl font-bold text-xs transition bg-white text-blue-600 shadow-sm flex items-center justify-center space-x-1.5">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>QRIS Instant</span>
+            </button>
+            <button type="button" id="tabTunaiBtn" onclick="switchPaymentMethod('tunai')" class="py-2.5 px-3 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900 flex items-center justify-center space-x-1.5">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                <span>Tunai di Loket TU</span>
+            </button>
         </div>
 
-        <!-- Tagihan SPP Bulanan -->
-        <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 mb-4 flex items-center justify-between text-left">
-            <div>
-                <span class="text-[10px] text-blue-600 font-bold uppercase tracking-wider block">Nominal SPP:</span>
-                <span class="text-base font-bold text-slate-900 font-mono">Rp {{ number_format($siswa->spp->nominal, 0, ',', '.') }}</span>
+        <!-- 1. KONTEN METODE QRIS -->
+        <div id="methodQris" class="space-y-4">
+            <!-- Box QRIS All-Payment -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <div class="inline-block bg-white p-3 rounded-2xl shadow-sm border border-slate-200 mb-2">
+                    <!-- SVG QRIS Standar Indonesia -->
+                    <svg class="w-44 h-44 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" fill="white"/>
+                        <rect x="10" y="10" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
+                        <rect x="17" y="17" width="10" height="10" fill="#0f172a"/>
+                        <rect x="66" y="10" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
+                        <rect x="73" y="17" width="10" height="10" fill="#0f172a"/>
+                        <rect x="10" y="66" width="24" height="24" stroke="#0f172a" stroke-width="4" fill="none"/>
+                        <rect x="17" y="73" width="10" height="10" fill="#0f172a"/>
+                        <rect x="42" y="12" width="6" height="6" fill="#0f172a"/>
+                        <rect x="52" y="12" width="6" height="12" fill="#0f172a"/>
+                        <rect x="42" y="26" width="16" height="6" fill="#0f172a"/>
+                        <rect x="12" y="42" width="12" height="6" fill="#0f172a"/>
+                        <rect x="28" y="42" width="6" height="16" fill="#0f172a"/>
+                        <rect x="42" y="42" width="16" height="16" fill="#2563eb"/>
+                        <rect x="66" y="42" width="10" height="8" fill="#0f172a"/>
+                        <rect x="80" y="42" width="8" height="14" fill="#0f172a"/>
+                        <rect x="42" y="66" width="8" height="22" fill="#0f172a"/>
+                        <rect x="56" y="66" width="14" height="6" fill="#0f172a"/>
+                        <rect x="76" y="66" width="12" height="12" fill="#0f172a"/>
+                        <rect x="56" y="78" width="8" height="10" fill="#0f172a"/>
+                        <rect x="70" y="84" width="18" height="6" fill="#0f172a"/>
+                    </svg>
+                </div>
+                <div class="text-xs font-bold text-slate-800">QRIS RESMI SMK JAKARTA PUSAT 1</div>
+                <div class="text-[10px] text-slate-400 font-mono mt-0.5">NMID: ID10293847561 &bull; ALL PAYMENT</div>
+                <div class="mt-2 text-[11px] text-slate-500 font-medium">
+                    BCA &bull; Mandiri &bull; BRI &bull; BNI &bull; GoPay &bull; OVO &bull; DANA &bull; ShopeePay
+                </div>
             </div>
-            <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200">
-                {{ $sisaBulanTunggakan > 0 ? $sisaBulanTunggakan . ' Bulan Tagihan' : 'Lunas' }}
-            </span>
+
+            <!-- Tagihan SPP Bulanan -->
+            <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 flex items-center justify-between text-left">
+                <div>
+                    <span class="text-[10px] text-blue-600 font-bold uppercase tracking-wider block">Nominal SPP:</span>
+                    <span class="text-base font-bold text-slate-900 font-mono">Rp {{ number_format($siswa->spp->nominal, 0, ',', '.') }}</span>
+                </div>
+                <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200">
+                    {{ $sisaBulanTunggakan > 0 ? $sisaBulanTunggakan . ' Bulan Tagihan' : 'Lunas' }}
+                </span>
+            </div>
+
+            <!-- Petunjuk Alur QRIS -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-left text-xs text-slate-600 space-y-1">
+                <div class="font-bold text-slate-800 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-list-check text-blue-600"></i>
+                    <span>Langkah Pembayaran:</span>
+                </div>
+                <p class="text-[11px]">1. Scan kode QRIS di atas dan selesaikan transaksi sesuai nominal.</p>
+                <p class="text-[11px]">2. Tangkap layar (screenshot) bukti transfer sukses.</p>
+                <p class="text-[11px]">3. Klik tombol di bawah untuk kirim bukti ke nomor WA Kasir TU.</p>
+            </div>
+
+            <!-- Konfirmasi WhatsApp Kasir -->
+            <a href="https://wa.me/6289513075182?text={{ urlencode('Halo Kasir TU SMK Jakarta Pusat 1, saya ' . $siswa->nama . ' (NISN: ' . $siswa->nisn . ') dari kelas ' . $siswa->kelas->nama_kelas . ' sudah melakukan pembayaran SPP sebesar Rp ' . number_format($siswa->spp->nominal, 0, ',', '.') . ' via QRIS. Berikut saya lampirkan bukti pembayarannya, mohon dibantu verifikasi ya Pak/Bu 🙏') }}" target="_blank"
+               class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-md transition flex items-center justify-center space-x-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Kirim Bukti Pembayaran ke WhatsApp TU</span>
+            </a>
+            <p class="text-[10px] text-slate-400">Nomor WhatsApp Resmi Kasir TU: <strong>0895-1307-5182</strong></p>
         </div>
 
-        <!-- Konfirmasi WhatsApp Kasir -->
-        <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Kasir TU SMK Jakarta Pusat 1, saya ' . $siswa->nama . ' (NISN: ' . $siswa->nisn . ') sudah melakukan pembayaran SPP sebesar Rp ' . number_format($siswa->spp->nominal, 0, ',', '.') . ' via QRIS.') }}" target="_blank"
-           class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-sm transition flex items-center justify-center space-x-2">
-            <i class="fa-brands fa-whatsapp text-base"></i>
-            <span>Konfirmasi Setoran ke Kasir TU</span>
-        </a>
-        <p class="text-[10px] text-slate-400 mt-2">Setelah scan QRIS, kirim bukti bayar agar kasir memvalidasi status lunas.</p>
+        <!-- 2. KONTEN METODE TUNAI -->
+        <div id="methodTunai" class="hidden space-y-4 text-left">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-950">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-bold">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs uppercase tracking-wider">Loket Tata Usaha (TU)</h4>
+                        <p class="text-[11px] text-amber-700">SMK JAKARTA PUSAT 1</p>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed text-amber-900">
+                    Kamu dapat langsung menyetorkan uang tunai ke petugas kasir TU di sekolah. Petugas akan langsung menginput transaksi ke sistem dan mencetak <strong>kuitansi resmi fisik</strong> untukmu.
+                </p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 text-xs">
+                <div class="flex justify-between py-1 border-b border-slate-200/80">
+                    <span class="text-slate-400">Lokasi Loket:</span>
+                    <span class="font-semibold text-slate-800">Ruang TU (Gedung Utama Lt. 1)</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/80">
+                    <span class="text-slate-400">Alamat Sekolah:</span>
+                    <span class="font-semibold text-slate-800">Jl. Abdul Muis No. 44, Gambir</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/80">
+                    <span class="text-slate-400">Jam Operasional:</span>
+                    <span class="font-semibold text-slate-800">Senin - Jumat (07.00 - 15.30 WIB)</span>
+                </div>
+                <div class="flex justify-between py-1">
+                    <span class="text-slate-400">Nominal Wajib:</span>
+                    <span class="font-bold text-emerald-600 font-mono">Rp {{ number_format($siswa->spp->nominal, 0, ',', '.') }} / bulan</span>
+                </div>
+            </div>
+
+            <!-- Hubungi Kasir via WA untuk Janji Temu -->
+            <a href="https://wa.me/6289513075182?text={{ urlencode('Halo Kasir TU SMK Jakarta Pusat 1, saya ' . $siswa->nama . ' (NISN: ' . $siswa->nisn . ') ingin konfirmasi akan melakukan pembayaran SPP secara Tunai di loket TU hari ini. Terima kasih 🙏') }}" target="_blank"
+               class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-md transition flex items-center justify-center space-x-2">
+                <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+                <span>Tanya Kasir TU via WhatsApp</span>
+            </a>
+            <p class="text-[10px] text-slate-400 text-center">Nomor Kasir TU: <strong>0895-1307-5182</strong></p>
+        </div>
+
     </div>
 </div>
 
@@ -295,8 +363,28 @@
             });
         }
     }
+
     function closePaymentModal() {
         document.getElementById('paymentModal').classList.add('hidden');
+    }
+
+    function switchPaymentMethod(method) {
+        const qrisBox = document.getElementById('methodQris');
+        const tunaiBox = document.getElementById('methodTunai');
+        const tabQris = document.getElementById('tabQrisBtn');
+        const tabTunai = document.getElementById('tabTunaiBtn');
+
+        if (method === 'qris') {
+            qrisBox.classList.remove('hidden');
+            tunaiBox.classList.add('hidden');
+            tabQris.className = 'py-2.5 px-3 rounded-xl font-bold text-xs transition bg-white text-blue-600 shadow-sm flex items-center justify-center space-x-1.5';
+            tabTunai.className = 'py-2.5 px-3 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900 flex items-center justify-center space-x-1.5';
+        } else {
+            qrisBox.classList.add('hidden');
+            tunaiBox.classList.remove('hidden');
+            tabTunai.className = 'py-2.5 px-3 rounded-xl font-bold text-xs transition bg-white text-blue-600 shadow-sm flex items-center justify-center space-x-1.5';
+            tabQris.className = 'py-2.5 px-3 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900 flex items-center justify-center space-x-1.5';
+        }
     }
 </script>
 @endsection
