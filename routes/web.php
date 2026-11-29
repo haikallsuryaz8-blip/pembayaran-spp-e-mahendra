@@ -52,7 +52,8 @@ Route::middleware(['role:admin'])->group(function () {
     Route::resource('siswa', SiswaController::class)->except(['create', 'show', 'edit']);
 });
 
-// Khusus Role: Siswa Saja (Murni Monitoring Read-Only)
+// Khusus Role: Siswa Saja (Monitoring & Pembayaran Mandiri)
 Route::middleware(['role:siswa'])->group(function () {
     Route::get('/siswa/history', [SiswaPortalController::class, 'history'])->name('siswa.history');
+    Route::post('/siswa/bayar', [SiswaPortalController::class, 'bayar'])->name('siswa.bayar');
 });
