@@ -25,12 +25,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <button type="button" onclick="openPaymentModal()" 
-                        class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-3 rounded-2xl shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center justify-center space-x-2 text-xs sm:text-sm">
-                    <i class="fa-solid fa-credit-card text-base"></i>
-                    <span>Bayar SPP (QRIS / Tunai)</span>
-                </button>
+            <div class="flex items-center gap-3">
                 <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/20 text-left md:text-right flex-shrink-0">
                     <span class="text-[11px] text-indigo-200 block font-medium">Tahun Ajaran</span>
                     <span class="text-lg font-bold text-white block mt-0.5">Tahun {{ $siswa->spp->tahun }}</span>
@@ -302,21 +297,14 @@
                         <span class="text-blue-700 font-bold">Bayar Bulan: <strong id="labelBulanQris" class="underline text-slate-900 font-extrabold">-</strong></span>
                         <span class="font-mono text-emerald-700 font-bold">Rp {{ number_format($siswa->spp->nominal, 0, ',', '.') }}</span>
                     </div>
-                    <p class="text-[11px] text-slate-500">1. Scan kode QRIS di atas melalui m-Banking/E-Wallet.</p>
-                    <p class="text-[11px] text-slate-500">2. Klik tombol konfirmasi di bawah agar pembayaran <strong>tercatat ke database pgAdmin</strong>.</p>
+                    <p class="text-[11px] text-slate-500">Scan QRIS melalui m-Banking/E-Wallet, lalu kirim bukti transfer ke WhatsApp Petugas TU.</p>
                 </div>
 
-                <div class="flex flex-col gap-2 pt-1">
-                    <!-- Tombol 1: Simpan ke Database (pgAdmin) -->
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Saya Sudah Bayar QRIS (Catat ke Database)</span>
-                    </button>
-
-                    <!-- Tombol 2: Kirim Bukti ke WhatsApp TU -->
+                <div class="pt-1">
+                    <!-- Tombol Tunggal: Kirim Bukti ke WhatsApp TU -->
                     <a id="waQrisLink" href="#" target="_blank"
-                       class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-sm transition flex items-center justify-center space-x-2">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
+                       class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-md transition flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
                         <span>Kirim Bukti Pembayaran ke WhatsApp TU</span>
                     </a>
                 </div>
@@ -335,22 +323,16 @@
                         </div>
                     </div>
                     <p class="text-xs leading-relaxed text-amber-900">
-                        Setorkan uang tunai untuk <strong>Bulan <span id="labelBulanTunai" class="font-bold text-slate-900">-</span></strong> ke kasir TU sekolah.
+                        Silakan langsung datang ke loket TU untuk menyetorkan uang tunai <strong>Bulan <span id="labelBulanTunai" class="font-bold text-slate-900">-</span></strong>. Petugas kasir akan memverifikasi dan mencetak bukti kuitansi resminya.
                     </p>
                 </div>
 
-                <div class="flex flex-col gap-2 pt-1">
-                    <!-- Tombol 1: Simpan Transaksi Tunai ke Database (pgAdmin) -->
-                    <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-money-bill-check"></i>
-                        <span>Konfirmasi Setoran Tunai ke Database</span>
-                    </button>
-
-                    <!-- Tombol 2: Tanya / Janji Temu Kasir TU via WA -->
+                <div class="pt-1">
+                    <!-- Tombol Tunggal: Tanya / Janji Temu Kasir TU via WA -->
                     <a id="waTunaiLink" href="#" target="_blank"
-                       class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-sm transition flex items-center justify-center space-x-2">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Konfirmasi ke Kasir TU via WhatsApp</span>
+                       class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-md transition flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Konfirmasi Setoran ke Kasir TU via WhatsApp</span>
                     </a>
                 </div>
             </div>
