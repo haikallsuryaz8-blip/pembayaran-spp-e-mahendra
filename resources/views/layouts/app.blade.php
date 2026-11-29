@@ -208,7 +208,7 @@
 
         <!-- Modern Footer -->
         <footer class="bg-white border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-400 mb-16 md:mb-0">
-            SIM Pembayaran SPP &bull; SMK JAKARTA PUSAT 1 &bull; Jl. Abdul Muis No. 44, Gambir, Jakarta Pusat &bull; &copy; {{ date('Y') }}
+            Pembayaran SPP &bull; SMK JAKARTA PUSAT 1 &bull; Jl. Abdul Muis No. 44, Gambir, Jakarta Pusat &bull; &copy; {{ date('Y') }}
         </footer>
     </div>
 
