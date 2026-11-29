@@ -301,7 +301,6 @@
                 <i class="fa-brands fa-whatsapp text-lg"></i>
                 <span>Kirim Bukti Pembayaran ke WhatsApp TU</span>
             </a>
-            <p class="text-[10px] text-slate-400">Nomor WhatsApp Resmi Kasir TU: <strong>0895-1307-5182</strong></p>
         </div>
 
         <!-- 2. KONTEN METODE TUNAI -->
@@ -346,7 +345,6 @@
                 <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
                 <span>Tanya Kasir TU via WhatsApp</span>
             </a>
-            <p class="text-[10px] text-slate-400 text-center">Nomor Kasir TU: <strong>0895-1307-5182</strong></p>
         </div>
 
     </div>
