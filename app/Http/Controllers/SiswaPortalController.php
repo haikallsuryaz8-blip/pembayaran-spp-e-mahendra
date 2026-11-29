@@ -59,11 +59,12 @@ class SiswaPortalController extends Controller
             'metode_pembayaran' => 'required|string|in:QRIS,Tunai',
         ]);
 
-        $tahunDibayar = $siswa->spp->tahun ?? date('Y');
+        $tahunDibayar = (string) ($siswa->spp->tahun ?? date('Y'));
+        $nisn = (string) $siswa->nisn;
 
         // Cek apakah bulan tersebut sudah pernah dibayar
-        $sudahBayar = Pembayaran::where('nisn', $siswa->nisn)
-            ->where('bulan_dibayar', $request->bulan_dibayar)
+        $sudahBayar = Pembayaran::where('nisn', $nisn)
+            ->where('bulan_dibayar', (string) $request->bulan_dibayar)
             ->where('tahun_dibayar', $tahunDibayar)
             ->exists();
 
@@ -82,9 +83,9 @@ class SiswaPortalController extends Controller
 
         Pembayaran::create([
             'id_petugas' => $idPetugas,
-            'nisn' => $siswa->nisn,
+            'nisn' => $nisn,
             'tgl_bayar' => date('Y-m-d'),
-            'bulan_dibayar' => $request->bulan_dibayar,
+            'bulan_dibayar' => (string) $request->bulan_dibayar,
             'tahun_dibayar' => $tahunDibayar,
             'id_spp' => $siswa->id_spp,
             'jumlah_bayar' => $siswa->spp->nominal,
