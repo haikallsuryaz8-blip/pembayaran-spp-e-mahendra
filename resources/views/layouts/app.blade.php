@@ -51,9 +51,7 @@
         <div class="flex flex-col h-full">
             <!-- Brand Logo Header -->
             <div class="p-5 border-b border-slate-800/80 flex items-center space-x-3.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-blue-500/20">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
+                <img src="{{ asset('images/logo-jp1.png') }}" alt="Logo SMK Jakarta Pusat 1" class="w-10 h-10 object-contain flex-shrink-0">
                 <div>
                     <h1 class="text-sm font-bold text-white tracking-tight flex items-center space-x-1.5">
                         <span>Pembayaran SPP</span>
@@ -168,9 +166,7 @@
         <!-- Top Header Navigation Bar -->
         <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40 px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-xs">
             <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex md:hidden items-center justify-center font-bold text-sm shadow-xs">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
+                <img src="{{ asset('images/logo-jp1.png') }}" alt="Logo SMK Jakarta Pusat 1" class="w-8 h-8 object-contain flex md:hidden flex-shrink-0">
                 <div>
                     <div class="flex items-center space-x-2">
                         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Aplikasi Keuangan Sekolah</span>

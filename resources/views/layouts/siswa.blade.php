@@ -288,7 +288,7 @@
     <!-- Student Topbar -->
     <header class="student-topbar">
         <a href="{{ route('siswa.history') }}" class="brand-box">
-            <div class="brand-icon">JP1</div>
+            <img src="{{ asset('images/logo-jp1.png') }}" alt="Logo SMK Jakarta Pusat 1" style="width: 38px; height: 38px; object-fit: contain;">
             <div>
                 <div class="brand-title">PORTAL SISWA &bull; KEUANGAN SPP</div>
                 <div class="brand-sub">SMK JAKARTA PUSAT 1</div>

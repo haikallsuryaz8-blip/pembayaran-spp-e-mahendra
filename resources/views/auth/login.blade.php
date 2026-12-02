@@ -28,9 +28,7 @@
             
             <!-- School Header & Identity -->
             <div class="text-center mb-6">
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-500/25 mb-3.5">
-                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
-                </div>
+                <img src="{{ asset('images/logo-jp1.png') }}" alt="Logo SMK Jakarta Pusat 1" class="w-16 h-16 object-contain mx-auto mb-3 drop-shadow-sm">
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900">Pembayaran SPP</h1>
                 <p class="text-xs font-semibold text-blue-600 uppercase tracking-wider mt-1">
                     SMK JAKARTA PUSAT 1
