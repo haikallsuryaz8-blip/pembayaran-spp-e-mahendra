@@ -28,8 +28,9 @@
                         <th class="py-3.5 px-4 font-semibold">Siswa & Kelas</th>
                         <th class="py-3.5 px-4 font-semibold">Bulan Dibayar</th>
                         <th class="py-3.5 px-4 font-semibold">Nominal</th>
-                        <th class="py-3.5 px-4 font-semibold">Petugas Penerima</th>
-                        <th class="py-3.5 px-4 font-semibold text-right">Kuitansi</th>
+                        <th class="py-3.5 px-4 font-semibold">Petugas / Metode</th>
+                        <th class="py-3.5 px-4 font-semibold">Status</th>
+                        <th class="py-3.5 px-4 font-semibold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -49,19 +50,60 @@
                                 Rp {{ number_format($p->jumlah_bayar, 0, ',', '.') }}
                             </td>
                             <td class="py-3.5 px-4 text-xs text-slate-600">
-                                <i class="fa-solid fa-user-check text-slate-400 mr-1"></i>
-                                {{ $p->petugas->nama_petugas ?? 'Petugas' }}
+                                <div>
+                                    <i class="fa-solid fa-user-check text-slate-400 mr-1"></i>
+                                    {{ $p->petugas->nama_petugas ?? 'Petugas' }}
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">
+                                    {{ $p->metode_pembayaran ?? 'Tunai' }} {{ $p->nomor_referensi ? '• ' . $p->nomor_referensi : '' }}
+                                </div>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                @if($p->status === 'pending')
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                        <i class="fa-solid fa-hourglass-half mr-1.5 text-[10px]"></i> Pending
+                                    </span>
+                                @elseif($p->status === 'rejected')
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                                        <i class="fa-solid fa-circle-xmark mr-1.5 text-[10px]"></i> Ditolak
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        <i class="fa-solid fa-check-double mr-1.5 text-[10px]"></i> Approved
+                                    </span>
+                                @endif
                             </td>
                             <td class="py-3.5 px-4 text-right">
-                                <a href="{{ route('transaksi.kuitansi', $p->id_pembayaran) }}" target="_blank"
-                                   class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-semibold transition shadow-sm">
-                                    <i class="fa-solid fa-print mr-1.5"></i> Cetak Kuitansi
-                                </a>
+                                @if($p->status === 'pending')
+                                    <div class="inline-flex items-center space-x-1.5">
+                                        <form action="{{ route('transaksi.approve', $p->id_pembayaran) }}" method="POST" class="inline">
+                                            @csrf
+                                            <button type="submit" onclick="return confirm('Approve pembayaran SPP ini?')"
+                                                class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-sm">
+                                                <i class="fa-solid fa-check mr-1"></i> Approve
+                                            </button>
+                                        </form>
+                                        <form action="{{ route('transaksi.reject', $p->id_pembayaran) }}" method="POST" class="inline">
+                                            @csrf
+                                            <button type="submit" onclick="return confirm('Tolak pembayaran SPP ini?')"
+                                                class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition shadow-sm">
+                                                <i class="fa-solid fa-xmark mr-1"></i> Tolak
+                                            </button>
+                                        </form>
+                                    </div>
+                                @elseif($p->status === 'rejected')
+                                    <span class="text-xs text-slate-400 italic">Ditolak</span>
+                                @else
+                                    <a href="{{ route('transaksi.kuitansi', $p->id_pembayaran) }}" target="_blank"
+                                       class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-semibold transition shadow-sm">
+                                        <i class="fa-solid fa-print mr-1.5"></i> Cetak Kuitansi
+                                    </a>
+                                @endif
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="py-8 text-center text-slate-400">Belum ada riwayat transaksi pembayaran</td>
+                            <td colspan="7" class="py-8 text-center text-slate-400">Belum ada riwayat transaksi pembayaran</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -28,6 +28,8 @@ Route::middleware(['role:admin,petugas'])->group(function () {
     Route::get('/transaksi', [PembayaranController::class, 'index'])->name('transaksi.index');
     Route::post('/transaksi', [PembayaranController::class, 'store'])->name('transaksi.store');
     Route::get('/transaksi/history', [PembayaranController::class, 'history'])->name('transaksi.history');
+    Route::post('/transaksi/{id}/approve', [PembayaranController::class, 'approve'])->name('transaksi.approve');
+    Route::post('/transaksi/{id}/reject', [PembayaranController::class, 'reject'])->name('transaksi.reject');
     Route::get('/transaksi/kuitansi/{id}', [PembayaranController::class, 'cetakKuitansi'])->name('transaksi.kuitansi');
     Route::get('/transaksi/kartu-spp/{nisn}', [PembayaranController::class, 'cetakKartuSpp'])->name('transaksi.kartu_spp');
 

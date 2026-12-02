@@ -31,6 +31,7 @@ class PembayaranController extends Controller
                     ->get();
 
                 $bulanTerbayar = Pembayaran::where('nisn', $siswa->nisn)
+                    ->where('status', 'approved')
                     ->pluck('bulan_dibayar')
                     ->toArray();
             }
@@ -56,6 +57,7 @@ class PembayaranController extends Controller
         $sudahBayar = Pembayaran::where('nisn', $request->nisn)
             ->where('bulan_dibayar', $request->bulan_dibayar)
             ->where('tahun_dibayar', $request->tahun_dibayar)
+            ->whereIn('status', ['approved', 'pending'])
             ->exists();
 
         if ($sudahBayar) {
@@ -86,6 +88,7 @@ class PembayaranController extends Controller
             'jumlah_bayar' => $request->jumlah_bayar,
             'metode_pembayaran' => $metode,
             'nomor_referensi' => $ref,
+            'status' => 'approved',
         ]);
 
         return redirect()->route('transaksi.index', ['nisn' => $request->nisn])
@@ -107,6 +110,28 @@ class PembayaranController extends Controller
             ->paginate(15);
 
         return view('transaksi.history', compact('pembayaran'));
+    }
+
+    public function approve($id)
+    {
+        $pembayaran = Pembayaran::findOrFail($id);
+        $pembayaran->update([
+            'status' => 'approved',
+            'id_petugas' => Auth::guard('petugas')->id(),
+        ]);
+
+        return back()->with('success', "Pembayaran SPP {$pembayaran->bulan_dibayar} {$pembayaran->tahun_dibayar} berhasil di-approve!");
+    }
+
+    public function reject($id)
+    {
+        $pembayaran = Pembayaran::findOrFail($id);
+        $pembayaran->update([
+            'status' => 'rejected',
+            'id_petugas' => Auth::guard('petugas')->id(),
+        ]);
+
+        return back()->with('success', "Pembayaran SPP {$pembayaran->bulan_dibayar} {$pembayaran->tahun_dibayar} telah ditolak.");
     }
 
     public function cetakKuitansi($id)
@@ -142,6 +167,7 @@ class PembayaranController extends Controller
         // Ambil data pembayaran siswa dipetakan per bulan
         $pembayaranPerBulan = Pembayaran::with('petugas')
             ->where('nisn', $siswa->nisn)
+            ->where('status', 'approved')
             ->get()
             ->keyBy('bulan_dibayar');
 

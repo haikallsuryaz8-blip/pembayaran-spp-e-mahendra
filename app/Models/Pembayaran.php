@@ -21,7 +21,8 @@ class Pembayaran extends Model
         'id_spp',
         'jumlah_bayar',
         'metode_pembayaran',
-        'nomor_referensi'
+        'nomor_referensi',
+        'status'
     ];
 
     public function petugas()

@@ -23,12 +23,16 @@ class SiswaPortalController extends Controller
             'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
         ];
 
-        // Ambil data pembayaran berdasarkan bulan
+        // Ambil data pembayaran berdasarkan bulan (kecuali yang ditolak)
         $pembayaranPerBulan = Pembayaran::where('nisn', $siswa->nisn)
+            ->where('status', '!=', 'rejected')
             ->get()
             ->keyBy('bulan_dibayar');
 
-        $bulanTerbayar = $pembayaranPerBulan->keys()->toArray();
+        $bulanTerbayar = $pembayaranPerBulan
+            ->where('status', 'approved')
+            ->keys()
+            ->toArray();
 
         // Kalkulasi Statistik Finansial Siswa
         $nominalSpp = $siswa->spp->nominal ?? 0;
@@ -62,13 +66,17 @@ class SiswaPortalController extends Controller
         $tahunDibayar = (string) ($siswa->spp->tahun ?? date('Y'));
         $nisn = (string) $siswa->nisn;
 
-        // Cek apakah bulan tersebut sudah pernah dibayar
-        $sudahBayar = Pembayaran::where('nisn', $nisn)
+        // Cek apakah bulan tersebut sudah lunas atau sedang menunggu validasi
+        $cekPembayaran = Pembayaran::where('nisn', $nisn)
             ->where('bulan_dibayar', (string) $request->bulan_dibayar)
             ->where('tahun_dibayar', $tahunDibayar)
-            ->exists();
+            ->whereIn('status', ['approved', 'pending'])
+            ->first();
 
-        if ($sudahBayar) {
+        if ($cekPembayaran) {
+            if ($cekPembayaran->status === 'pending') {
+                return back()->with('error', "Pembayaran SPP bulan {$request->bulan_dibayar} {$tahunDibayar} sedang menunggu validasi Admin/Petugas TU.");
+            }
             return back()->with('error', "SPP bulan {$request->bulan_dibayar} {$tahunDibayar} sudah lunas terbayar!");
         }
 
@@ -81,6 +89,8 @@ class SiswaPortalController extends Controller
             ? 'QRIS-' . strtoupper(substr(md5(time() . rand(100, 999)), 0, 10))
             : 'CASH-' . date('YmdHis');
 
+        $status = ($metode === 'QRIS') ? 'pending' : 'pending';
+
         Pembayaran::create([
             'id_petugas' => $idPetugas,
             'nisn' => $nisn,
@@ -91,8 +101,9 @@ class SiswaPortalController extends Controller
             'jumlah_bayar' => $siswa->spp->nominal,
             'metode_pembayaran' => $metode,
             'nomor_referensi' => $ref,
+            'status' => $status,
         ]);
 
-        return back()->with('success', "Pembayaran SPP bulan {$request->bulan_dibayar} sebesar Rp " . number_format($siswa->spp->nominal, 0, ',', '.') . " berhasil diverifikasi dan lunas!");
+        return back()->with('success', "Pengajuan pembayaran SPP bulan {$request->bulan_dibayar} sebesar Rp " . number_format($siswa->spp->nominal, 0, ',', '.') . " via {$metode} berhasil dikirim! Menunggu validasi/approve dari Admin atau Petugas TU.");
     }
 }

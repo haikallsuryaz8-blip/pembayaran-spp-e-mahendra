@@ -95,12 +95,16 @@
                 @php 
                     $isLunas = in_array($bln, $bulanTerbayar);
                     $dataBayar = $pembayaranPerBulan[$bln] ?? null;
+                    $isPending = $dataBayar && $dataBayar->status === 'pending';
+                    $isDisabled = $isLunas || $isPending;
                 @endphp
-                <div onclick="if(!{{ $isLunas ? 'true' : 'false' }}) openPaymentModal('{{ $bln }}')" class="p-3.5 rounded-2xl border transition relative {{ $isLunas ? 'bg-emerald-50/70 border-emerald-200 shadow-sm' : 'bg-slate-50 border-slate-200/70 hover:border-blue-400 hover:bg-blue-50/50 cursor-pointer hover:scale-105' }}" title="{{ $isLunas ? 'Bulan ' . $bln . ' sudah lunas' : 'Klik untuk bayar SPP bulan ' . $bln }}">
+                <div onclick="if(!{{ $isDisabled ? 'true' : 'false' }}) openPaymentModal('{{ $bln }}')" class="p-3.5 rounded-2xl border transition relative {{ $isLunas ? 'bg-emerald-50/70 border-emerald-200 shadow-sm' : ($isPending ? 'bg-amber-50/70 border-amber-200 shadow-sm' : 'bg-slate-50 border-slate-200/70 hover:border-blue-400 hover:bg-blue-50/50 cursor-pointer hover:scale-105') }}" title="{{ $isLunas ? 'Bulan ' . $bln . ' sudah lunas' : ($isPending ? 'Menunggu validasi Admin/Petugas TU' : 'Klik untuk bayar SPP bulan ' . $bln) }}">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-slate-700">{{ $bln }}</span>
                         @if($isLunas)
                             <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+                        @elseif($isPending)
+                            <i class="fa-solid fa-hourglass-half text-amber-500 text-xs"></i>
                         @else
                             <i class="fa-regular fa-clock text-slate-300 text-xs"></i>
                         @endif
@@ -113,6 +117,13 @@
                             </span>
                             <div class="text-[10px] text-slate-400 mt-1.5">
                                 {{ date('d/m/Y', strtotime($dataBayar->tgl_bayar)) }}
+                            </div>
+                        @elseif($isPending)
+                            <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded-full">
+                                MENUNGGU APPROVE
+                            </span>
+                            <div class="text-[10px] text-amber-600 mt-1.5">
+                                Sedang diverifikasi TU
                             </div>
                         @else
                             <span class="inline-block text-[10px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-100">
@@ -174,10 +185,22 @@
                                 {{ $h->petugas->nama_petugas ?? 'Petugas TU' }}
                             </td>
                             <td class="py-3.5 px-4 text-right">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                    <i class="fa-solid fa-check-double mr-1.5 text-emerald-500 text-[10px]"></i>
-                                    Sah & Terverifikasi
-                                </span>
+                                @if($h->status === 'pending')
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                        <i class="fa-solid fa-hourglass-half mr-1.5 text-amber-500 text-[10px]"></i>
+                                        Menunggu Validasi TU
+                                    </span>
+                                @elseif($h->status === 'rejected')
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                                        <i class="fa-solid fa-circle-xmark mr-1.5 text-rose-500 text-[10px]"></i>
+                                        Ditolak
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        <i class="fa-solid fa-check-double mr-1.5 text-emerald-500 text-[10px]"></i>
+                                        Sah & Terverifikasi
+                                    </span>
+                                @endif
                             </td>
                         </tr>
                     @empty
